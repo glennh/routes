@@ -33,12 +33,6 @@ Distances are path distances between the named points, derived from FCCT section
 
 **Two days break the 10-mile rule:** Day 2 (11.8) and Day 13 (13.4). Both are hard to avoid without awkward splits nearby. Days 8 and 10 are short — deliberately, because they sit either side of the rough Fife Ness and Boarhills ground.
 
-### Rebalancing option
-
-If 10 miles on Day 1 is unwelcome, finish Day 1 at **Limekilns** instead (11.0 miles) and start Day 2 there (10.8 miles to Dalgety Bay). Limekilns is just east of Charlestown. Both villages have pier/harbour parking and are on the 6/6A.
-
-If you would rather compress the first week, an alternative four-day opening is Kincardine→Charlestown (10.0), Charlestown→Aberdour (14.8), Aberdour→Kirkcaldy (9.6), Kirkcaldy→Leven (10.3). That puts a station at both ends of Days 3 and 4, but makes Day 2 a 14.8-miler.
-
 ---
 
 ## 2. Transport reference
