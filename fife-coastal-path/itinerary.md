@@ -1,0 +1,137 @@
+# Fife Coastal Path — walking itinerary
+
+**Route:** Kincardine → Newburgh (≈114 miles by waypoint chainage; official figure 117 miles / 188 km)
+**Party:** two people
+**Pattern:** drive to the finish, park, travel to the start, walk back to the car
+**Shape:** 13 walking days, mostly 6–11 miles
+
+Verified December 2026 against the Fife Coast & Countryside Trust (FCCT) section pages, Walkhighlands route chainage, and current Stagecoach / Moffat & Williamson timetables. See **Sources** at the end.
+
+---
+
+## 1. Walking stages
+
+Distances are path distances between the named points, derived from FCCT section totals and Walkhighlands kilometre chainage. They exclude detours to parking, shops and stations.
+
+| Day | Stage | Miles | Cumulative | Car parked at | Morning journey to start | Map |
+|---:|---|---:|---:|---|---|---|
+| 1 | Kincardine → Charlestown | 10.0 | 10.0 | Charlestown harbour | Taxi, or 6 + 8/8A via Dunfermline | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.053/-3.58) |
+| 2 | Charlestown → Dalgety Bay | 11.8 | 21.8 | Dalgety Bay (home/station) | Train/bus via Dunfermline, or taxi | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.038/-3.404) |
+| 3 | Dalgety Bay → Burntisland | 6.5 | 28.3 | Burntisland Beach | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.053/-3.277) |
+| 4 | Burntisland → Kirkcaldy | 6.2 | 34.5 | Kirkcaldy | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.085/-3.196) |
+| 5 | Kirkcaldy → Leven | 10.3 | 44.8 | Leven station | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.153/-3.078) |
+| 6 | Leven → Elie | 9.3 | 54.1 | Elie Ruby Bay | 95 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.193/-2.909) |
+| 7 | Elie → Crail | 10.3 | 64.4 | Crail Nethergate | 95 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.226/-2.724) |
+| 8 | Crail → Kingsbarns | 5.9 | 70.3 | Kingsbarns Beach | 95 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.281/-2.637) |
+| 9 | Kingsbarns → St Andrews | 8.1 | 78.4 | St Andrews, Bruce Embankment | 95 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.321/-2.722) |
+| 10 | St Andrews → Leuchars | 5.6 | 84.0 | Leuchars station | 99 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.361/-2.839) |
+| 11 | Leuchars → Tayport | 9.9 | 93.9 | Tayport | 42 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.415/-2.881) |
+| 12 | Tayport → Balmerino | 7.1 | 101.0 | Balmerino Abbey | Pre-booked taxi | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.428/-2.961) |
+| 13 | Balmerino → Newburgh | 13.4 | 114.4 | Newburgh, Mugdrum Park | Pre-booked taxi | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.38/-3.141) |
+
+> **Map note:** “Route” links open the signed Fife Coastal Path on Waymarked Trails (OpenStreetMap), centred on each stage. For turn-by-turn/offline navigation, import the official FCCT GPX files into **OS Maps** or **AllTrails**; use these apps as your on-the-ground map, and treat Google Maps endpoint directions as road-routing only.
+
+**Two days break the 10-mile rule:** Day 2 (11.8) and Day 13 (13.4). Both are hard to avoid without awkward splits nearby. Days 8 and 10 are short — deliberately, because they sit either side of the rough Fife Ness and Boarhills ground.
+
+### Rebalancing option
+
+If 10 miles on Day 1 is unwelcome, finish Day 1 at **Limekilns** instead (11.0 miles) and start Day 2 there (10.8 miles to Dalgety Bay). Limekilns is just east of Charlestown. Both villages have pier/harbour parking and are on the 6/6A.
+
+If you would rather compress the first week, an alternative four-day opening is Kincardine→Charlestown (10.0), Charlestown→Aberdour (14.8), Aberdour→Kirkcaldy (9.6), Kirkcaldy→Leven (10.3). That puts a station at both ends of Days 3 and 4, but makes Day 2 a 14.8-miler.
+
+---
+
+## 2. Transport reference
+
+All services below were current in the timetables checked in December 2026. Frequencies are indicative; school-day and seasonal variations apply.
+
+| Service | Operator | Route | Frequency | Days | Use |
+|---|---|---|---|---|---|
+| 6 / 6A | Stagecoach | Ferrytoll – Rosyth – Crombie – **Charlestown – Limekilns** – Dunfermline – Saline | ~hourly | Daily | Day 1 and Day 2 linking |
+| 8 / 8A | Stagecoach | Dunfermline – Cairneyhill – Valleyfield – **Culross – Kincardine** – Alloa | ~hourly | Daily | Reaching Kincardine |
+| 88A | Stagecoach | Kincardine – Culross – Charlestown – Limekilns – Rosyth – Inverkeithing | **A few peak trips only** | Mon–Sat | Do not build a day around it |
+| Train | ScotRail | Inverkeithing / Dalgety Bay – Aberdour – Burntisland – Kinghorn – Kirkcaldy | ~2/hour | Daily | Days 2, 3, 4, 5 (Dalgety Bay has a station) |
+| Train | ScotRail | Edinburgh – Kirkcaldy – Leven | ~hourly direct to Leven | Daily | Day 5 |
+| 95 | Stagecoach | Leven – Lundin Links – Lower Largo – Elie – St Monans – Pittenweem – Anstruther – Crail – **Kingsbarns** – St Andrews | ~hourly | Daily | Days 6–9 (the backbone of the East Neuk) |
+| 99 / 99A–99D | Stagecoach | St Andrews – **Leuchars** – Dundee | every ~10 min | Daily | Day 10 |
+| 42 | Stagecoach | St Andrews – Guardbridge – **Leuchars – Tayport** – Newport – Dundee | ~hourly | Mon–Sat | Day 11 |
+| 77 / 77A | Moffat & Williamson | St Andrews – Leuchars – Tayport – Newport – Wormit – Gauldry | ~hourly | Mon–Sat | Backup for Tayport/Wormit |
+| 35 | Moffat & Williamson | Newburgh – Cupar | infrequent | Mon–Sat | Newburgh escape route |
+| 36 | Stagecoach | Glenrothes – Newburgh | infrequent | Mon–Sat | Newburgh escape route |
+| 65 | Stagecoach | Perth – Newburgh | infrequent | — | Newburgh escape route |
+
+**Rail notes**
+
+- **Leven** is a genuine station again (reopened 2 June 2024), with a 133-space council car park. Direct Kirkcaldy–Leven trains take ~18 minutes.
+- **Leuchars** is the railhead for St Andrews, 500 m off the path, with a charged station car park.
+- **St Andrews has no station** — the 99 from Leuchars is the connection, and RailBus tickets are valid on it.
+- **Newburgh, Balmerino, Tayport, Crail, Elie and Kingsbarns have no station.** Days 12 and 13 are taxi territory by design.
+
+**Taxi budget:** roughly £70–95 for the three unavoidable legs (Charlestown→Kincardine, Balmerino→Tayport, Newburgh→Balmerino). Day 2 starts/ends at Dalgety Bay, so no taxi is needed there if you use the train or local bus. Book Days 12 and 13 in advance from Cupar, Auchtermuchty or Perth — there is no rank at either end.
+
+---
+
+## 3. Tides, erosion and route hazards
+
+This is the part most likely to spoil a day, and it clusters in Days 7–9 and 11.
+
+| Section | Hazard |
+|---|---|
+| Elie → St Monans | High-tide diversion inland; follows field edges and a bridge, rejoining near St Monans Church |
+| Elie Chain Walk | Optional scrambling on chains. Tide-dependent, and not for a day when you still have 8 miles to go |
+| Crail → Fife Ness → Randerston | Rough, narrow going; the Randerston cliffs section needs low tide |
+| Kingsbarns Beach → Boarhills | **Currently "extremely eroded"** with warning signs in place — check FCCT notices before setting out |
+| Boarhills → St Andrews | **Low tide only.** The roughest ground on the whole route; cattle grazed in winter, so expect mud |
+| Tentsmuir (Day 11) | Beached route is tidal in places; allow the full 6–7 hours |
+| Balmerino → Newburgh | Not tidal, but ~13 miles with the climb towards Norman's Law (285 m) |
+
+Plan Days 8 and 9 around a **falling tide**, not a fixed clock. If the Boarhills section is impassable, the inland alternative is the A917/B9131 through Boarhills and on to St Andrews — longer and on road, but it keeps the day intact.
+
+---
+
+## 4. Parking
+
+All of these need checking on the day: charges, height barriers, event closures and overnight rules.
+
+| Finish | Suggested parking | Notes |
+|---|---|---|
+| Charlestown | Harbour / village car park | Small; the 6/6A stops at The Green |
+| Dalgety Bay | Station car park | Local option for Day 2/3; check parking rules and weekday demand |
+| Burntisland | Beach car park | Free, but fills on sunny weekends |
+| Kirkcaldy | Station or Esplanade | Station car park is charged |
+| Leven | Leven station car park | 133 spaces, council-run |
+| Elie | Ruby Bay car park | FCCT-managed; marked overnight bays exist |
+| Crail | Nethergate / Roome Bay | Village-centre parking is tight in summer |
+| Kingsbarns | **Kingsbarns Beach car park** | On the route; FCCT-managed overnight bays |
+| St Andrews | Bruce Embankment | Pay and display; height barriers on some seafront car parks |
+| Leuchars | Station car park | Charged |
+| Tayport | Harbour / town parking | Check restrictions near the harbour |
+| Balmerino | Roadside near the Abbey | Very limited; working farm access — keep to two cars |
+| Newburgh | Mugdrum Park / town centre | The finish arch is at Mugdrum Park |
+
+---
+
+## 5. Before each walk
+
+- [ ] Check the FCCT red notice bar for closures (currently: Leven promenade toilets shut for path works, Elie Ruby Bay Elsan point closed)
+- [ ] Check tide times for the day's tidal sections
+- [ ] Download the FCCT GPX for the section — the waymarking is good but the Boarhills and Fife Ness ground shifts
+- [ ] Confirm the outward bus or train, allowing a full hour of slack before you start
+- [ ] Confirm taxi bookings for Days 12 and 13, with a phone number that works on a Sunday
+- [ ] Carry a paper map or offline mapping; mobile coverage is patchy at Fife Ness and in Tentsmuir
+- [ ] Daylight: Days 11 and 13 need an early start outside midsummer
+
+---
+
+## 6. Sources
+
+- Fife Coast & Countryside Trust, Fife Coastal Path section pages (distances, tide and erosion notes, current notices) — fifecoastandcountrysidetrust.co.uk/walks/fife-coastal-path
+- Walkhighlands, Fife Coastal Path (kilometre chainage and stage breakdown) — walkhighlands.co.uk/fife-stirling/fife-coastal-path.shtml
+- Scotland's Great Trails, Fife Coastal Path (187 km, 1,865 m ascent, transport caveats) — scotlandsgreattrails.com/trail/fife-coastal-path
+- ScotRail, Levenmouth rail link (Leven and Cameron Bridge stations, service pattern) — scotrail.co.uk/about-scotrail/Levenmouth
+- Stagecoach East Scotland timetables: 6/6A, 8/8A, 88A, 95, 99, 42
+- Moffat & Williamson timetables: 35, 77/77A
+- Fife Council supported services list 2026–27 (service numbers and operating days)
+- bustimes.org and Traveline Scotland for stop-level timings
+
+**Still to verify before booking:** exact departure times for your dates (timetables change at seasonal boundaries), Sunday service on the 42, and whether the Boarhills erosion closure is still in force.
