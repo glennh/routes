@@ -16,8 +16,8 @@ Distances are path distances between the named points, derived from FCCT section
 | Day | Stage | Miles | Cumulative | Car parked at | Morning journey to start | Map |
 |---:|---|---:|---:|---|---|---|
 | 1 | Kincardine → Charlestown | 10.0 | 10.0 | Charlestown harbour | Taxi, or 6 + 8/8A via Dunfermline | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.053/-3.58) |
-| 2 | Charlestown → Dalgety Bay | 11.8 | 21.8 | Inverkeithing station (train back from Dalgety Bay) | Train/bus via Dunfermline, or taxi | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.038/-3.404) |
-| 3 | Dalgety Bay → Burntisland | 6.5 | 28.3 | Burntisland Beach | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.053/-3.277) |
+| 2 | Charlestown → Inverkeithing | 8.8 | 18.8 | Inverkeithing station | Train to Rosyth + 6/6A, or taxi | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.024/-3.444) |
+| 3 | Inverkeithing → Burntisland | 9.5 | 28.3 | Burntisland Beach | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.046/-3.315) |
 | 4 | Burntisland → Kirkcaldy | 6.2 | 34.5 | Kirkcaldy | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.085/-3.196) |
 | 5 | Kirkcaldy → Leven | 10.3 | 44.8 | Leven station | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.153/-3.078) |
 | 6 | Leven → Elie | 9.3 | 54.1 | Elie Ruby Bay | 95 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.193/-2.909) |
@@ -31,7 +31,7 @@ Distances are path distances between the named points, derived from FCCT section
 
 > **Map note:** “Route” links open the signed Fife Coastal Path on Waymarked Trails (OpenStreetMap), centred on each stage. For turn-by-turn/offline navigation, import the official FCCT GPX files into **OS Maps** or **AllTrails**; use these apps as your on-the-ground map, and treat Google Maps endpoint directions as road-routing only.
 
-**Two days break the 10-mile rule:** Day 2 (11.8) and Day 13 (13.4). Both are hard to avoid without awkward splits nearby. Days 8 and 10 are short — deliberately, because they sit either side of the rough Fife Ness and Boarhills ground.
+**Day 13 breaks the 10-mile rule:** at 13.4 miles it is hard to avoid without an awkward split nearby. Days 8 and 10 are short — deliberately, because they sit either side of the rough Fife Ness and Boarhills ground.
 
 ---
 
@@ -44,7 +44,7 @@ All services below were current in the timetables checked in December 2026. Freq
 | 6 / 6A | Stagecoach | Ferrytoll – Rosyth – Crombie – **Charlestown – Limekilns** – Dunfermline – Saline | ~hourly | Daily | Day 1 and Day 2 linking |
 | 8 / 8A | Stagecoach | Dunfermline – Cairneyhill – Valleyfield – **Culross – Kincardine** – Alloa | ~hourly | Daily | Reaching Kincardine |
 | 88A | Stagecoach | Kincardine – Culross – Charlestown – Limekilns – Rosyth – Inverkeithing | **A few peak trips only** | Mon–Sat | Do not build a day around it |
-| Train | ScotRail | Inverkeithing / Dalgety Bay – Aberdour – Burntisland – Kinghorn – Kirkcaldy | ~2/hour | Daily | Days 2, 3, 4, 5 (Dalgety Bay has a station) |
+| Train | ScotRail | Inverkeithing / Dalgety Bay – Aberdour – Burntisland – Kinghorn – Kirkcaldy | ~2/hour | Daily | Days 2, 3, 4, 5 (Inverkeithing and Dalgety Bay have stations) |
 | Train | ScotRail | Edinburgh – Kirkcaldy – Leven | ~hourly direct to Leven | Daily | Day 5 |
 | 95 | Stagecoach | Leven – Lundin Links – Lower Largo – Elie – St Monans – Pittenweem – Anstruther – Crail – **Kingsbarns** – St Andrews | ~hourly | Daily | Days 6–9 (the backbone of the East Neuk) |
 | 99 / 99A–99D | Stagecoach | St Andrews – **Leuchars** – Dundee | every ~10 min | Daily | Day 10 |
@@ -61,7 +61,7 @@ All services below were current in the timetables checked in December 2026. Freq
 - **St Andrews has no station** — the 99 from Leuchars is the connection, and RailBus tickets are valid on it.
 - **Newburgh, Balmerino, Tayport, Crail, Elie and Kingsbarns have no station.** Days 12 and 13 are taxi territory by design.
 
-**Taxi budget:** roughly £70–95 for the three unavoidable legs (Charlestown→Kincardine, Balmerino→Tayport, Newburgh→Balmerino). Day 2 finishes at Dalgety Bay, one stop by train from the car at Inverkeithing, so no taxi is needed at that end if you use the train or local bus. Book Days 12 and 13 in advance from Cupar, Auchtermuchty or Perth — there is no rank at either end.
+**Taxi budget:** roughly £70–95 for the three unavoidable legs (Charlestown→Kincardine, Balmerino→Tayport, Newburgh→Balmerino). Day 2 finishes at Inverkeithing, where the car is parked, so no taxi is needed at the end; use the train or local bus to reach Charlestown in the morning. Book Days 12 and 13 in advance from Cupar, Auchtermuchty or Perth — there is no rank at either end.
 
 ---
 
@@ -90,7 +90,7 @@ All of these need checking on the day: charges, height barriers, event closures 
 | Place | Suggested parking | Notes |
 |---|---|---|
 | Charlestown | Harbour / village car park | Small; the 6/6A stops at The Green |
-| Inverkeithing (Day 2 base) | Station car park | Chosen car park for Day 2; train back from Dalgety Bay after the walk. Check charges and weekday demand |
+| Inverkeithing | Station car park | Day 2 finish; check charges and weekday demand |
 | Burntisland | Beach car park | Free, but fills on sunny weekends |
 | Kirkcaldy | Station or Esplanade | Station car park is charged |
 | Leven | Leven station car park | 133 spaces, council-run |
