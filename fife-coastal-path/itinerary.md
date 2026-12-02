@@ -15,19 +15,19 @@ Distances are path distances between the named points, derived from FCCT section
 
 | Day | Stage | Miles | Cumulative | Car parked at | Morning journey to start | Map |
 |---:|---|---:|---:|---|---|---|
-| 1 | Kincardine → Charlestown | 10.0 | 10.0 | Charlestown harbour | Taxi, or 6 + 8/8A via Dunfermline | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.053/-3.58) |
-| 2 | Charlestown → Inverkeithing | 8.8 | 18.8 | Inverkeithing station | Train to Rosyth + 6/6A, or taxi | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.024/-3.444) |
-| 3 | Inverkeithing → Burntisland | 9.5 | 28.3 | Burntisland Beach | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.046/-3.315) |
-| 4 | Burntisland → Kirkcaldy | 6.2 | 34.5 | Kirkcaldy | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.085/-3.196) |
-| 5 | Kirkcaldy → Leven | 10.3 | 44.8 | Leven station | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.153/-3.078) |
-| 6 | Leven → Elie | 9.3 | 54.1 | Elie Ruby Bay | 95 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.193/-2.909) |
-| 7 | Elie → Crail | 10.3 | 64.4 | Crail Nethergate | 95 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.226/-2.724) |
-| 8 | Crail → Kingsbarns | 5.9 | 70.3 | Kingsbarns Beach | 95 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.281/-2.637) |
-| 9 | Kingsbarns → St Andrews | 8.1 | 78.4 | St Andrews, Bruce Embankment | 95 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.321/-2.722) |
-| 10 | St Andrews → Leuchars | 5.6 | 84.0 | Leuchars station | 99 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.361/-2.839) |
-| 11 | Leuchars → Tayport | 9.9 | 93.9 | Tayport | 42 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.415/-2.881) |
-| 12 | Tayport → Balmerino | 7.1 | 101.0 | Balmerino Abbey | Pre-booked taxi | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.428/-2.961) |
-| 13 | Balmerino → Newburgh | 13.4 | 114.4 | Newburgh, Mugdrum Park | Pre-booked taxi | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.38/-3.141) |
+| 1 | Kincardine → Charlestown | 10.0 | 10.0 | Charlestown harbour | Taxi, or 6 + 8/8A via Dunfermline | [Route](https://hiking.waymarkedtrails.org/#route?id=10841122&map=13/56.053/-3.58) |
+| 2 | Charlestown → Inverkeithing | 8.8 | 18.8 | Inverkeithing station | Train to Rosyth + 6/6A, or taxi | [Route](https://hiking.waymarkedtrails.org/#route?id=10841122&map=13/56.024/-3.444) |
+| 3 | Inverkeithing → Burntisland | 9.5 | 28.3 | Burntisland Beach | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=10841122&map=13/56.046/-3.315) |
+| 4 | Burntisland → Kirkcaldy | 6.2 | 34.5 | Kirkcaldy | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=10841122&map=13/56.085/-3.196) |
+| 5 | Kirkcaldy → Leven | 10.3 | 44.8 | Leven station | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=10841122&map=13/56.153/-3.078) |
+| 6 | Leven → Elie | 9.3 | 54.1 | Elie Ruby Bay | 95 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=10841122&map=13/56.193/-2.909) |
+| 7 | Elie → Crail | 10.3 | 64.4 | Crail Nethergate | 95 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=10841122&map=13/56.226/-2.724) |
+| 8 | Crail → Kingsbarns | 5.9 | 70.3 | Kingsbarns Beach | 95 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=10841122&map=13/56.281/-2.637) |
+| 9 | Kingsbarns → St Andrews | 8.1 | 78.4 | St Andrews, Bruce Embankment | 95 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=10841122&map=13/56.321/-2.722) |
+| 10 | St Andrews → Leuchars | 5.6 | 84.0 | Leuchars station | 99 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=10841122&map=13/56.361/-2.839) |
+| 11 | Leuchars → Tayport | 9.9 | 93.9 | Tayport | 42 bus | [Route](https://hiking.waymarkedtrails.org/#route?id=10841122&map=13/56.415/-2.881) |
+| 12 | Tayport → Balmerino | 7.1 | 101.0 | Balmerino Abbey | Pre-booked taxi | [Route](https://hiking.waymarkedtrails.org/#route?id=10841122&map=13/56.428/-2.961) |
+| 13 | Balmerino → Newburgh | 13.4 | 114.4 | Newburgh, Mugdrum Park | Pre-booked taxi | [Route](https://hiking.waymarkedtrails.org/#route?id=10841122&map=13/56.38/-3.141) |
 
 > **Map note:** “Route” links open the signed Fife Coastal Path on Waymarked Trails (OpenStreetMap), centred on each stage. For turn-by-turn/offline navigation, import the official FCCT GPX files into **OS Maps** or **AllTrails**; use these apps as your on-the-ground map, and treat Google Maps endpoint directions as road-routing only.
 
