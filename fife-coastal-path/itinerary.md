@@ -16,7 +16,7 @@ Distances are path distances between the named points, derived from FCCT section
 | Day | Stage | Miles | Cumulative | Car parked at | Morning journey to start | Map |
 |---:|---|---:|---:|---|---|---|
 | 1 | Kincardine → Charlestown | 10.0 | 10.0 | Charlestown harbour | Taxi, or 6 + 8/8A via Dunfermline | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.053/-3.58) |
-| 2 | Charlestown → Dalgety Bay | 11.8 | 21.8 | Dalgety Bay (home/station) | Train/bus via Dunfermline, or taxi | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.038/-3.404) |
+| 2 | Charlestown → Dalgety Bay | 11.8 | 21.8 | Inverkeithing station (train back from Dalgety Bay) | Train/bus via Dunfermline, or taxi | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.038/-3.404) |
 | 3 | Dalgety Bay → Burntisland | 6.5 | 28.3 | Burntisland Beach | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.053/-3.277) |
 | 4 | Burntisland → Kirkcaldy | 6.2 | 34.5 | Kirkcaldy | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.085/-3.196) |
 | 5 | Kirkcaldy → Leven | 10.3 | 44.8 | Leven station | Train | [Route](https://hiking.waymarkedtrails.org/#route?id=197597&map=13/56.153/-3.078) |
@@ -61,7 +61,7 @@ All services below were current in the timetables checked in December 2026. Freq
 - **St Andrews has no station** — the 99 from Leuchars is the connection, and RailBus tickets are valid on it.
 - **Newburgh, Balmerino, Tayport, Crail, Elie and Kingsbarns have no station.** Days 12 and 13 are taxi territory by design.
 
-**Taxi budget:** roughly £70–95 for the three unavoidable legs (Charlestown→Kincardine, Balmerino→Tayport, Newburgh→Balmerino). Day 2 starts/ends at Dalgety Bay, so no taxi is needed there if you use the train or local bus. Book Days 12 and 13 in advance from Cupar, Auchtermuchty or Perth — there is no rank at either end.
+**Taxi budget:** roughly £70–95 for the three unavoidable legs (Charlestown→Kincardine, Balmerino→Tayport, Newburgh→Balmerino). Day 2 finishes at Dalgety Bay, one stop by train from the car at Inverkeithing, so no taxi is needed at that end if you use the train or local bus. Book Days 12 and 13 in advance from Cupar, Auchtermuchty or Perth — there is no rank at either end.
 
 ---
 
@@ -87,10 +87,10 @@ Plan Days 8 and 9 around a **falling tide**, not a fixed clock. If the Boarhills
 
 All of these need checking on the day: charges, height barriers, event closures and overnight rules.
 
-| Finish | Suggested parking | Notes |
+| Place | Suggested parking | Notes |
 |---|---|---|
 | Charlestown | Harbour / village car park | Small; the 6/6A stops at The Green |
-| Dalgety Bay | Station car park | Local option for Day 2/3; check parking rules and weekday demand |
+| Inverkeithing (Day 2 base) | Station car park | Chosen car park for Day 2; train back from Dalgety Bay after the walk. Check charges and weekday demand |
 | Burntisland | Beach car park | Free, but fills on sunny weekends |
 | Kirkcaldy | Station or Esplanade | Station car park is charged |
 | Leven | Leven station car park | 133 spaces, council-run |
