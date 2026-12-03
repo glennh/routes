@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage map — Fife Coastal Path</title>
+<meta name="description" content="Interactive map of a single day's stage on the Fife Coastal Path.">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161a" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #1f2933;
+    --muted: #5f6b76;
+    --accent: #0f766e;
+    --accent-2: #0e7490;
+    --border: #e2e0d8;
+    --card: #ffffff;
+    --code-bg: #f3f1ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161a;
+      --fg: #e6e9ec;
+      --muted: #9aa7b2;
+      --accent: #5eead4;
+      --accent-2: #67e8f9;
+      --border: #2a323a;
+      --card: #181d22;
+      --code-bg: #1f262d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--accent-2); text-underline-offset: 2px; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: .65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand {
+    font-weight: 700;
+    letter-spacing: .01em;
+    color: var(--fg);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand span { color: var(--muted); font-weight: 500; }
+  .topbar nav { display: flex; align-items: center; gap: .85rem; font-size: .9rem; }
+  .topbar nav a { text-decoration: none; }
+  .topbar nav a:hover { text-decoration: underline; }
+  main {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: .9rem 1rem 2.5rem;
+  }
+  .kicker {
+    margin: .2rem 0 .25rem;
+    color: var(--muted);
+    font-size: .82rem;
+    font-weight: 650;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: clamp(1.35rem, 4.6vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    margin: 0 0 .35rem;
+  }
+  h1 .arrow { color: var(--muted); font-weight: 400; padding: 0 .1em; }
+  .stats {
+    margin: 0 0 .8rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .stats strong { color: var(--fg); font-weight: 650; }
+  #map {
+    height: min(68vh, 640px);
+    min-height: 360px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--code-bg);
+    overflow: hidden;
+    z-index: 1;
+  }
+  .card {
+    margin-top: 1rem;
+    padding: .95rem 1.05rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .facts {
+    display: grid;
+    gap: .8rem;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+  .facts .label {
+    display: block;
+    color: var(--muted);
+    font-size: .76rem;
+    font-weight: 650;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .facts .value { display: block; margin-top: .12rem; }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem .9rem;
+    align-items: center;
+    margin: .95rem 0 0;
+    padding-top: .85rem;
+    border-top: 1px solid var(--border);
+    font-size: .92rem;
+  }
+  .links a { text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  .links .spacer { flex: 1 1 auto; }
+  .links .disabled { color: var(--muted); opacity: .55; text-decoration: none; }
+  .note {
+    margin: .8rem 0 0;
+    color: var(--muted);
+    font-size: .82rem;
+  }
+  .error {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+  }
+  .legend {
+    position: absolute;
+    z-index: 450;
+    bottom: 12px;
+    left: 12px;
+    display: flex;
+    gap: .8rem;
+    padding: .35rem .6rem;
+    background: rgba(255, 255, 255, .92);
+    color: #1f2933;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+    font-size: .76rem;
+    line-height: 1.4;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: .35rem; }
+  .dot {
+    width: .7rem;
+    height: .7rem;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .25);
+    display: inline-block;
+  }
+  .dot.start { background: #0f766e; }
+  .dot.end { background: #c2410c; }
+  .map-shell { position: relative; }
+  @media (max-width: 640px) {
+    main { padding: .75rem .75rem 2rem; }
+    .topbar-inner { padding: .55rem .8rem; }
+    #map { height: 58vh; min-height: 300px; }
+    .card { padding: .8rem .85rem; }
+    .legend { bottom: 8px; left: 8px; font-size: .72rem; }
+  }
+  @media print {
+    .topbar, .links, #map { display: none !important; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./">glennh <span>/ routes</span></a>
+    <nav>
+      <a href="./">Itinerary</a>
+      <a href="https://hiking.waymarkedtrails.org/#route?id=10841122&map=11/56.2/-3.2">Full route</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="kicker" id="kicker">Fife Coastal Path · stage map</p>
+  <h1 id="title">Loading stage…</h1>
+  <p class="stats" id="stats"></p>
+
+  <div class="map-shell">
+    <div id="map" role="region" aria-label="Map of the selected stage"></div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="dot start"></i> Start</span>
+      <span><i class="dot end"></i> Finish</span>
+    </div>
+  </div>
+
+  <section class="card" id="info" hidden>
+    <div class="facts">
+      <div>
+        <span class="label">Car parked at</span>
+        <span class="value" id="car">—</span>
+      </div>
+      <div>
+        <span class="label">Morning journey to start</span>
+        <span class="value" id="morning">—</span>
+      </div>
+    </div>
+    <nav class="links" aria-label="Stage navigation">
+      <a id="prev" href="#">← Previous day</a>
+      <a id="next" href="#">Next day →</a>
+      <span class="spacer"></span>
+      <a href="./">Back to itinerary</a>
+    </nav>
+    <p class="note">
+      The line follows the signed Fife Coastal Path between the two places named
+      for this day. Planned miles are measured between those places and exclude
+      short detours to parking, shops and stations.
+    </p>
+  </section>
+
+  <p class="error" id="error" hidden></p>
+</main>
+
+<script src="assets/leaflet/leaflet.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var TOTAL_DAYS = 13;
+  var params = new URLSearchParams(window.location.search);
+  var requested = parseInt(params.get("day"), 10);
+  var day = Number.isFinite(requested)
+    ? Math.min(TOTAL_DAYS, Math.max(1, requested))
+    : 1;
+
+  var titleEl = document.getElementById("title");
+  var kickerEl = document.getElementById("kicker");
+  var statsEl = document.getElementById("stats");
+  var infoEl = document.getElementById("info");
+  var carEl = document.getElementById("car");
+  var morningEl = document.getElementById("morning");
+  var prevEl = document.getElementById("prev");
+  var nextEl = document.getElementById("next");
+  var errorEl = document.getElementById("error");
+  var mapEl = document.getElementById("map");
+
+  function fail(message) {
+    errorEl.hidden = false;
+    errorEl.innerHTML =
+      "<strong>Couldn’t load the stage map.</strong><br>" +
+      String(message) +
+      '<br><a href="https://hiking.waymarkedtrails.org/#route?id=10841122">' +
+      "Open the full route on Waymarked Trails</a>.";
+  }
+
+  function placeLink(target, label, stageDay) {
+    target.textContent = label;
+    target.href = "map.html?day=" + stageDay;
+    target.removeAttribute("aria-disabled");
+    target.classList.remove("disabled");
+  }
+
+  function disableLink(target, label) {
+    target.textContent = label;
+    target.removeAttribute("href");
+    target.setAttribute("aria-disabled", "true");
+    target.classList.add("disabled");
+  }
+
+  function render(feature) {
+    var p = feature.properties;
+    var coords = feature.geometry.coordinates.map(function (c) {
+      return [c[1], c[0]];
+    });
+
+    document.title =
+      "Day " + p.day + " · " + p.from + " → " + p.to + " — Fife Coastal Path";
+    kickerEl.textContent = "Fife Coastal Path · Day " + p.day + " of " + TOTAL_DAYS;
+    titleEl.innerHTML =
+      "Day " + p.day + " · " +
+      escapeHtml(p.from) +
+      ' <span class="arrow" aria-hidden="true">→</span> ' +
+      escapeHtml(p.to);
+    statsEl.innerHTML =
+      "<strong>" + Number(p.miles).toFixed(1) + " miles</strong> · " +
+      Number(p.cumulative).toFixed(1) + " miles cumulative";
+
+    carEl.textContent = p.car;
+    morningEl.textContent = p.morning;
+
+    if (p.day > 1) {
+      placeLink(prevEl, "← Day " + (p.day - 1), p.day - 1);
+    } else {
+      disableLink(prevEl, "← Previous day");
+    }
+    if (p.day < TOTAL_DAYS) {
+      placeLink(nextEl, "Day " + (p.day + 1) + " →", p.day + 1);
+    } else {
+      disableLink(nextEl, "Next day →");
+    }
+
+    mapEl.setAttribute(
+      "aria-label",
+      "Map of day " + p.day + ": " + p.from + " to " + p.to
+    );
+
+    var map = L.map(mapEl, {
+      zoomControl: true,
+      scrollWheelZoom: true,
+      attributionControl: true
+    });
+
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    L.polyline(coords, {
+      color: "#ffffff",
+      weight: 9,
+      opacity: 0.88,
+      lineJoin: "round",
+      lineCap: "round"
+    }).addTo(map);
+
+    var line = L.polyline(coords, {
+      color: "#0f766e",
+      weight: 5,
+      opacity: 0.96,
+      lineJoin: "round",
+      lineCap: "round"
+    }).addTo(map);
+
+    function endpoint(latlng, colour, label) {
+      return L.circleMarker(latlng, {
+        radius: 7,
+        weight: 3,
+        color: "#ffffff",
+        fillColor: colour,
+        fillOpacity: 1
+      })
+        .addTo(map)
+        .bindPopup(
+          "<strong>" + escapeHtml(label) + "</strong><br>" +
+          escapeHtml(p.from) + " → " + escapeHtml(p.to)
+        );
+    }
+
+    endpoint(coords[0], "#0f766e", "Start · " + p.from);
+    endpoint(coords[coords.length - 1], "#c2410c", "Finish · " + p.to);
+
+    map.fitBounds(line.getBounds(), { padding: [30, 30] });
+    L.control.scale({ imperial: true, metric: true, position: "topright" }).addTo(map);
+
+    infoEl.hidden = false;
+
+    // Keep the map crisp if the phone changes orientation.
+    window.addEventListener("resize", function () {
+      map.invalidateSize();
+    });
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  fetch("fife-coastal-path/stages.geojson", { cache: "no-store" })
+    .then(function (res) {
+      if (!res.ok) throw new Error(res.status + " " + res.statusText);
+      return res.json();
+    })
+    .then(function (geojson) {
+      var feature =
+        geojson.features.filter(function (f) {
+          return f.properties.day === day;
+        })[0] || geojson.features[0];
+      if (!feature) throw new Error("No stages found.");
+      render(feature);
+    })
+    .catch(function (err) {
+      fail(err && err.message ? err.message : err);
+    });
+})();
+</script>
+</body>
+</html>

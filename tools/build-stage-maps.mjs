@@ -1,0 +1,260 @@
+#!/usr/bin/env node
+/*
+ * Builds fife-coastal-path/stages.geojson: one LineString per walking day,
+ * sliced from the signed Fife Coastal Path geometry on Waymarked Trails / OSM.
+ *
+ * Stage names, mileages and notes are read from the itinerary Markdown so the
+ * table stays the single source of truth. Run from anywhere:
+ *
+ *   node tools/build-stage-maps.mjs
+ */
+
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ITINERARY = path.join(ROOT, "fife-coastal-path", "itinerary.md");
+const OUT = path.join(ROOT, "fife-coastal-path", "stages.geojson");
+const ROUTE_URL = "https://hiking.waymarkedtrails.org/api/v1/details/relation/10841122";
+const SIMPLIFY_METRES = 6;
+
+// Stage endpoints. Kingsbarns is the beach (the day's parking point), and
+// Newburgh is the signed end of the path at Mugdrum Park.
+const WAYPOINTS = {
+  Kincardine: [-3.7214, 56.0661],
+  Charlestown: [-3.4936, 56.0354],
+  Inverkeithing: [-3.3956, 56.0346],
+  Burntisland: [-3.2338, 56.0575],
+  Kirkcaldy: [-3.1610, 56.1119],
+  Leven: [-2.9975, 56.1948],
+  Elie: [-2.8266, 56.1902],
+  Crail: [-2.6267, 56.2607],
+  Kingsbarns: [-2.6454, 56.3044],
+  "St Andrews": [-2.8015, 56.3444],
+  Leuchars: [-2.8921, 56.3753],
+  Tayport: [-2.8807, 56.4491],
+  Balmerino: [-3.0413, 56.4099],
+  Newburgh: [-3.2491, 56.3494],
+};
+
+function parseStages(markdown) {
+  const stages = [];
+  for (const line of markdown.split(/\r?\n/)) {
+    if (!/^\|\s*\d+\s*\|/.test(line)) continue;
+    const cells = line.split("|").map((c) => c.trim());
+    // ["", day, stage, miles, cumulative, car, morning, map, ""]
+    const day = Number(cells[1]);
+    if (!Number.isInteger(day) || day < 1) continue;
+    // Other tables in the document also start rows with numbers; only the
+    // walking-stage table has an arrow in the Stage column.
+    if (!cells[2] || !cells[2].includes("→")) continue;
+    const [from, to] = cells[2].split("→").map((s) => s.trim());
+    stages.push({
+      day,
+      from,
+      to,
+      miles: Number(cells[3]),
+      cumulative: Number(cells[4]),
+      car: cells[5],
+      morning: cells[6],
+    });
+  }
+  if (!stages.length) throw new Error("No stage rows found in itinerary.md");
+  stages.sort((a, b) => a.day - b.day);
+  return stages;
+}
+
+const toRad = (deg) => (deg * Math.PI) / 180;
+
+function haversineMetres(a, b) {
+  const dLat = toRad(b[1] - a[1]);
+  const dLon = toRad(b[0] - a[0]);
+  const s =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(a[1])) * Math.cos(toRad(b[1])) * Math.sin(dLon / 2) ** 2;
+  return 2 * 6371000 * Math.asin(Math.sqrt(s));
+}
+
+function flattenRoute(route) {
+  // Waymarked Trails returns Web Mercator [x, y]; convert to [lon, lat].
+  const R = 6378137;
+  const points = [];
+  for (const segment of route.route.main) {
+    for (const way of segment.ways) {
+      for (const [x, y] of way.geometry.coordinates) {
+        points.push([
+          (x / R) * (180 / Math.PI),
+          (2 * Math.atan(Math.exp(y / R)) - Math.PI / 2) * (180 / Math.PI),
+        ]);
+      }
+    }
+  }
+  return points;
+}
+
+function dedupe(points, toleranceMetres = 0.5) {
+  const out = [points[0]];
+  for (let i = 1; i < points.length; i++) {
+    if (haversineMetres(out[out.length - 1], points[i]) > toleranceMetres) {
+      out.push(points[i]);
+    }
+  }
+  return out;
+}
+
+function pointSegmentDistanceM(p, a, b) {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  if (dx === 0 && dy === 0) return Math.hypot(p[0] - a[0], p[1] - a[1]);
+  let t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy);
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
+}
+
+function simplify(points, toleranceMetres) {
+  if (points.length < 3) return points;
+  const lat0 = toRad(points[0][1]);
+  const kx = 111320 * Math.cos(lat0);
+  const ky = 110540;
+  const xy = points.map(([lon, lat]) => [lon * kx, lat * ky]);
+  const keep = new Uint8Array(points.length);
+  keep[0] = 1;
+  keep[points.length - 1] = 1;
+  const stack = [[0, points.length - 1]];
+  while (stack.length) {
+    const [a, b] = stack.pop();
+    let maxDistance = -1;
+    let index = -1;
+    for (let i = a + 1; i < b; i++) {
+      const d = pointSegmentDistanceM(xy[i], xy[a], xy[b]);
+      if (d > maxDistance) {
+        maxDistance = d;
+        index = i;
+      }
+    }
+    if (maxDistance > toleranceMetres && index !== -1) {
+      keep[index] = 1;
+      stack.push([a, index], [index, b]);
+    }
+  }
+  return points.filter((_, i) => keep[i]);
+}
+
+function nearestIndex(points, target, fromIndex) {
+  let best = { distance: Infinity, index: fromIndex };
+  for (let i = fromIndex; i < points.length; i++) {
+    const d = haversineMetres(points[i], target);
+    if (d < best.distance) best = { distance: d, index: i };
+  }
+  return best;
+}
+
+const round5 = (n) => Math.round(n * 1e5) / 1e5;
+
+async function main() {
+  const markdown = await readFile(ITINERARY, "utf8");
+  const stages = parseStages(markdown);
+  console.log(`Parsed ${stages.length} stages from itinerary.md`);
+
+  const response = await fetch(ROUTE_URL, {
+    headers: { "User-Agent": "glennh-routes-map-builder/1.0" },
+  });
+  if (!response.ok) throw new Error(`Waymarked Trails ${response.status}`);
+  const route = await response.json();
+
+  const all = dedupe(flattenRoute(route));
+  const cumulative = [0];
+  for (let i = 1; i < all.length; i++) {
+    cumulative.push(cumulative[i - 1] + haversineMetres(all[i - 1], all[i]));
+  }
+  console.log(
+    `Route: ${all.length} points, ${(cumulative.at(-1) / 1000).toFixed(1)} km`,
+  );
+
+  const features = [];
+  let boundary = 0;
+  let expectedFrom = null;
+
+  for (let s = 0; s < stages.length; s++) {
+    const stage = stages[s];
+    if (expectedFrom && stage.from !== expectedFrom) {
+      throw new Error(
+        `Day ${stage.day} starts at "${stage.from}" but previous day ended at "${expectedFrom}"`,
+      );
+    }
+    const startPoint = WAYPOINTS[stage.from];
+    const endPoint = WAYPOINTS[stage.to];
+    if (!startPoint) throw new Error(`No waypoint for "${stage.from}"`);
+    if (!endPoint) throw new Error(`No waypoint for "${stage.to}"`);
+
+    let startIndex;
+    let endIndex;
+    if (s === 0) {
+      startIndex = 0;
+    } else {
+      startIndex = nearestIndex(all, startPoint, boundary).index;
+    }
+    if (s === stages.length - 1) {
+      endIndex = all.length - 1;
+    } else {
+      endIndex = nearestIndex(all, endPoint, startIndex + 1).index;
+    }
+    if (endIndex <= startIndex) {
+      throw new Error(`Day ${stage.day}: empty slice`);
+    }
+
+    const startOffset = haversineMetres(all[startIndex], startPoint);
+    const endOffset = haversineMetres(all[endIndex], endPoint);
+    const slice = dedupe(all.slice(startIndex, endIndex + 1));
+    const simplified = simplify(slice, SIMPLIFY_METRES);
+    const lengthKm = (cumulative[endIndex] - cumulative[startIndex]) / 1000;
+
+    features.push({
+      type: "Feature",
+      properties: {
+        day: stage.day,
+        from: stage.from,
+        to: stage.to,
+        miles: stage.miles,
+        cumulative: stage.cumulative,
+        car: stage.car,
+        morning: stage.morning,
+        start: all[startIndex].map(round5),
+        end: all[endIndex].map(round5),
+        geometryMiles: Math.round((lengthKm * 0.621371) * 10) / 10,
+      },
+      geometry: {
+        type: "LineString",
+        coordinates: simplified.map(([lon, lat]) => [round5(lon), round5(lat)]),
+      },
+    });
+
+    console.log(
+      `Day ${String(stage.day).padStart(2)} ${stage.from} -> ${stage.to}: ` +
+        `${stage.miles} mi (geometry ${(lengthKm * 0.621371).toFixed(1)} mi), ` +
+        `${simplified.length} points, endpoints ${startOffset.toFixed(0)}/${endOffset.toFixed(0)} m off`,
+    );
+    boundary = endIndex;
+    expectedFrom = stage.to;
+  }
+
+  const geojson = {
+    type: "FeatureCollection",
+    metadata: {
+      name: "Fife Coastal Path — daily stage tracks",
+      source: "OpenStreetMap contributors, via Waymarked Trails",
+      license: "ODbL 1.0",
+      route: "https://hiking.waymarkedtrails.org/#route?id=10841122",
+    },
+    features,
+  };
+  await mkdir(path.dirname(OUT), { recursive: true });
+  await writeFile(OUT, JSON.stringify(geojson) + "\n");
+  console.log(`Wrote ${path.relative(ROOT, OUT)} (${features.length} features)`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

@@ -2,8 +2,9 @@
 
 Personal walking route plans and itineraries.
 
-**Read online:** https://glennh.github.io/routes/ — a phone-friendly page that renders the Markdown below.
+**Read online:** https://glennh.github.io/routes/ — a phone-friendly page that renders the Markdown below. Each day's Map link opens a stage-only interactive map, e.g. https://glennh.github.io/routes/map.html?day=2.
 
 ## Contents
 
 - [`fife-coastal-path/itinerary.md`](fife-coastal-path/itinerary.md) - Fife Coastal Path walking itinerary (Kincardine to Newburgh), staged plan with transport, hazards, parking, and route links.
+- [`fife-coastal-path/stages.geojson`](fife-coastal-path/stages.geojson) - one track per walking day, sliced from the signed OSM route. Regenerate with `node tools/build-stage-maps.mjs` after changing stage boundaries in the itinerary.
