@@ -182,13 +182,13 @@ function buildGpx(feature) {
   const name = `Day ${p.day} · ${p.from} → ${p.to}`;
   const desc =
     `Fife Coastal Path, stage ${p.day} of 13: ${p.from} to ${p.to}, ` +
-    `${p.miles} planned miles. Track traced from the signed route in ` +
+    `${p.miles} planned miles. Route traced from the signed path in ` +
     `OpenStreetMap (ODbL); the walked line may differ slightly from the ` +
     `planned mileage. Stage map: ${SITE}/map.html?day=${p.day}`;
   const points = feature.geometry.coordinates
     .map(
       ([lon, lat]) =>
-        `      <trkpt lat="${lat.toFixed(6)}" lon="${lon.toFixed(6)}" />`,
+        `    <rtept lat="${lat.toFixed(6)}" lon="${lon.toFixed(6)}" />`,
     )
     .join("\n");
 
@@ -203,13 +203,11 @@ function buildGpx(feature) {
     `    <name>${xmlEscape(name)}</name>\n` +
     `    <desc>${xmlEscape(desc)}</desc>\n` +
     `  </metadata>\n` +
-    `  <trk>\n` +
+    `  <rte>\n` +
     `    <name>${xmlEscape(name)}</name>\n` +
     `    <type>hiking</type>\n` +
-    `    <trkseg>\n` +
     `${points}\n` +
-    `    </trkseg>\n` +
-    `  </trk>\n` +
+    `  </rte>\n` +
     `</gpx>\n`
   );
 }
@@ -319,9 +317,10 @@ async function main() {
   await writeFile(OUT, JSON.stringify(geojson) + "\n");
   console.log(`Wrote ${path.relative(ROOT, OUT)} (${features.length} features)`);
 
-  // Clean, schema-valid GPX 1.1 tracks for importing into OS Maps/AllTrails.
-  // Deliberately no <wpt> elements: the official FCCT file includes waypoints
-  // with empty lat/lon, which strict importers reject as invalid GPX.
+  // Clean, schema-valid GPX 1.1 routes for importing into OS Maps/AllTrails.
+  // OS Maps imports <rte> route points and ignores <trk> tracks ("no routes
+  // found"). Deliberately no <wpt> elements: the official FCCT file includes
+  // waypoints with empty lat/lon, which strict importers reject as invalid GPX.
   await mkdir(GPX_DIR, { recursive: true });
   const written = new Set();
   for (const feature of features) {
