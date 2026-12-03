@@ -336,7 +336,8 @@
     }
 
     if (p.gpx) {
-      gpxEl.href = p.gpx;
+      // v=2: bypass cached copies of the earlier track-only files.
+      gpxEl.href = p.gpx + "?v=2";
       gpxEl.setAttribute("download", p.gpx.split("/").pop());
       gpxEl.hidden = false;
     }
