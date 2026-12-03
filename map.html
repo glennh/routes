@@ -138,6 +138,19 @@
   .links a:hover { text-decoration: underline; }
   .links .spacer { flex: 1 1 auto; }
   .links .disabled { color: var(--muted); opacity: .55; text-decoration: none; }
+  .links a.button {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .4rem .8rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .links a.button:hover { text-decoration: none; filter: brightness(1.1); }
+  .links a.button[hidden] { display: none; }
   .note {
     margin: .8rem 0 0;
     color: var(--muted);
@@ -227,6 +240,7 @@
     <nav class="links" aria-label="Stage navigation">
       <a id="prev" href="#">← Previous day</a>
       <a id="next" href="#">Next day →</a>
+      <a id="gpx" class="button" href="#" download hidden>Download GPX</a>
       <span class="spacer"></span>
       <a href="./">Back to itinerary</a>
     </nav>
@@ -234,6 +248,8 @@
       The line follows the signed Fife Coastal Path between the two places named
       for this day. Planned miles are measured between those places and exclude
       short detours to parking, shops and stations.
+      <strong>Download GPX</strong> gives a clean track of this day for OS Maps,
+      AllTrails or a GPS watch (in OS Maps: Routes → + → Import GPX).
     </p>
   </section>
 
@@ -260,6 +276,7 @@
   var morningEl = document.getElementById("morning");
   var prevEl = document.getElementById("prev");
   var nextEl = document.getElementById("next");
+  var gpxEl = document.getElementById("gpx");
   var errorEl = document.getElementById("error");
   var mapEl = document.getElementById("map");
 
@@ -316,6 +333,12 @@
       placeLink(nextEl, "Day " + (p.day + 1) + " →", p.day + 1);
     } else {
       disableLink(nextEl, "Next day →");
+    }
+
+    if (p.gpx) {
+      gpxEl.href = p.gpx;
+      gpxEl.setAttribute("download", p.gpx.split("/").pop());
+      gpxEl.hidden = false;
     }
 
     mapEl.setAttribute(

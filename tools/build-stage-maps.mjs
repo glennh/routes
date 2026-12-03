@@ -9,13 +9,15 @@
  *   node tools/build-stage-maps.mjs
  */
 
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, unlink } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ITINERARY = path.join(ROOT, "fife-coastal-path", "itinerary.md");
 const OUT = path.join(ROOT, "fife-coastal-path", "stages.geojson");
+const GPX_DIR = path.join(ROOT, "fife-coastal-path", "gpx");
+const SITE = "https://glennh.github.io/routes";
 const ROUTE_URL = "https://hiking.waymarkedtrails.org/api/v1/details/relation/10841122";
 const SIMPLIFY_METRES = 6;
 
@@ -152,6 +154,66 @@ function nearestIndex(points, target, fromIndex) {
 
 const round5 = (n) => Math.round(n * 1e5) / 1e5;
 
+function slug(value) {
+  return String(value)
+    .normalize("NFKD")
+    .replace(/[^\x20-\x7e]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function xmlEscape(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function gpxFilename(feature) {
+  const p = feature.properties;
+  const day = String(p.day).padStart(2, "0");
+  return `day-${day}-${slug(p.from)}-to-${slug(p.to)}.gpx`;
+}
+
+function buildGpx(feature) {
+  const p = feature.properties;
+  const name = `Day ${p.day} · ${p.from} → ${p.to}`;
+  const desc =
+    `Fife Coastal Path, stage ${p.day} of 13: ${p.from} to ${p.to}, ` +
+    `${p.miles} planned miles. Track traced from the signed route in ` +
+    `OpenStreetMap (ODbL); the walked line may differ slightly from the ` +
+    `planned mileage. Stage map: ${SITE}/map.html?day=${p.day}`;
+  const points = feature.geometry.coordinates
+    .map(
+      ([lon, lat]) =>
+        `      <trkpt lat="${lat.toFixed(6)}" lon="${lon.toFixed(6)}" />`,
+    )
+    .join("\n");
+
+  return (
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<gpx version="1.1" creator="glennh/routes" ` +
+    `xmlns="http://www.topografix.com/GPX/1/1" ` +
+    `xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ` +
+    `xsi:schemaLocation="http://www.topografix.com/GPX/1/1 ` +
+    `http://www.topografix.com/GPX/1/1/gpx.xsd">\n` +
+    `  <metadata>\n` +
+    `    <name>${xmlEscape(name)}</name>\n` +
+    `    <desc>${xmlEscape(desc)}</desc>\n` +
+    `  </metadata>\n` +
+    `  <trk>\n` +
+    `    <name>${xmlEscape(name)}</name>\n` +
+    `    <type>hiking</type>\n` +
+    `    <trkseg>\n` +
+    `${points}\n` +
+    `    </trkseg>\n` +
+    `  </trk>\n` +
+    `</gpx>\n`
+  );
+}
+
 async function main() {
   const markdown = await readFile(ITINERARY, "utf8");
   const stages = parseStages(markdown);
@@ -209,6 +271,9 @@ async function main() {
     const slice = dedupe(all.slice(startIndex, endIndex + 1));
     const simplified = simplify(slice, SIMPLIFY_METRES);
     const lengthKm = (cumulative[endIndex] - cumulative[startIndex]) / 1000;
+    const gpxFile = gpxFilename({
+      properties: { day: stage.day, from: stage.from, to: stage.to },
+    });
 
     features.push({
       type: "Feature",
@@ -223,6 +288,7 @@ async function main() {
         start: all[startIndex].map(round5),
         end: all[endIndex].map(round5),
         geometryMiles: Math.round((lengthKm * 0.621371) * 10) / 10,
+        gpx: "fife-coastal-path/gpx/" + gpxFile,
       },
       geometry: {
         type: "LineString",
@@ -252,6 +318,25 @@ async function main() {
   await mkdir(path.dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(geojson) + "\n");
   console.log(`Wrote ${path.relative(ROOT, OUT)} (${features.length} features)`);
+
+  // Clean, schema-valid GPX 1.1 tracks for importing into OS Maps/AllTrails.
+  // Deliberately no <wpt> elements: the official FCCT file includes waypoints
+  // with empty lat/lon, which strict importers reject as invalid GPX.
+  await mkdir(GPX_DIR, { recursive: true });
+  const written = new Set();
+  for (const feature of features) {
+    const file = gpxFilename(feature);
+    await writeFile(path.join(GPX_DIR, file), buildGpx(feature));
+    written.add(file);
+  }
+  for (const file of await readdir(GPX_DIR)) {
+    if (file.endsWith(".gpx") && !written.has(file)) {
+      await unlink(path.join(GPX_DIR, file));
+    }
+  }
+  console.log(
+    `Wrote ${written.size} GPX files in ${path.relative(ROOT, GPX_DIR)}`,
+  );
 }
 
 main().catch((error) => {

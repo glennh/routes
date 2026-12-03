@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="glennh/routes" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>Day 11 · Leuchars → Tayport</name>
+    <desc>Fife Coastal Path, stage 11 of 13: Leuchars to Tayport, 9.9 planned miles. Track traced from the signed route in OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=11</desc>
+  </metadata>
+  <trk>
+    <name>Day 11 · Leuchars → Tayport</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="56.375170" lon="-2.886640" />
+      <trkpt lat="56.375430" lon="-2.886550" />
+      <trkpt lat="56.375940" lon="-2.885980" />
+      <trkpt lat="56.376660" lon="-2.884460" />
+      <trkpt lat="56.377280" lon="-2.883470" />
+      <trkpt lat="56.378740" lon="-2.881800" />
+      <trkpt lat="56.379990" lon="-2.881410" />
+      <trkpt lat="56.380770" lon="-2.881710" />
+      <trkpt lat="56.381380" lon="-2.879640" />
+      <trkpt lat="56.381530" lon="-2.878790" />
+      <trkpt lat="56.381670" lon="-2.878490" />
+      <trkpt lat="56.381800" lon="-2.878450" />
+      <trkpt lat="56.379730" lon="-2.870700" />
+      <trkpt lat="56.380020" lon="-2.867710" />
+      <trkpt lat="56.380230" lon="-2.863780" />
+      <trkpt lat="56.380710" lon="-2.861930" />
+      <trkpt lat="56.381450" lon="-2.861870" />
+      <trkpt lat="56.384420" lon="-2.857860" />
+      <trkpt lat="56.385230" lon="-2.856540" />
+      <trkpt lat="56.385160" lon="-2.856040" />
+      <trkpt lat="56.384240" lon="-2.853940" />
+      <trkpt lat="56.385620" lon="-2.854060" />
+      <trkpt lat="56.386600" lon="-2.843600" />
+      <trkpt lat="56.387980" lon="-2.843880" />
+      <trkpt lat="56.388420" lon="-2.844210" />
+      <trkpt lat="56.390540" lon="-2.844280" />
+      <trkpt lat="56.391010" lon="-2.844580" />
+      <trkpt lat="56.391410" lon="-2.844640" />
+      <trkpt lat="56.391870" lon="-2.845160" />
+      <trkpt lat="56.392330" lon="-2.845290" />
+      <trkpt lat="56.396840" lon="-2.845850" />
+      <trkpt lat="56.397510" lon="-2.846410" />
+      <trkpt lat="56.403300" lon="-2.847050" />
+      <trkpt lat="56.403840" lon="-2.840070" />
+      <trkpt lat="56.403800" lon="-2.835730" />
+      <trkpt lat="56.403630" lon="-2.831350" />
+      <trkpt lat="56.404040" lon="-2.831100" />
+      <trkpt lat="56.404210" lon="-2.830730" />
+      <trkpt lat="56.405480" lon="-2.824660" />
+      <trkpt lat="56.405710" lon="-2.823120" />
+      <trkpt lat="56.405860" lon="-2.821220" />
+      <trkpt lat="56.406620" lon="-2.819840" />
+      <trkpt lat="56.406950" lon="-2.818590" />
+      <trkpt lat="56.407120" lon="-2.817420" />
+      <trkpt lat="56.407580" lon="-2.816700" />
+      <trkpt lat="56.407800" lon="-2.816100" />
+      <trkpt lat="56.408020" lon="-2.814370" />
+      <trkpt lat="56.408190" lon="-2.814200" />
+      <trkpt lat="56.409200" lon="-2.814100" />
+      <trkpt lat="56.412540" lon="-2.813190" />
+      <trkpt lat="56.416200" lon="-2.812530" />
+      <trkpt lat="56.417230" lon="-2.812370" />
+      <trkpt lat="56.420370" lon="-2.812460" />
+      <trkpt lat="56.422330" lon="-2.811780" />
+      <trkpt lat="56.424150" lon="-2.811370" />
+      <trkpt lat="56.425320" lon="-2.811310" />
+      <trkpt lat="56.427200" lon="-2.811540" />
+      <trkpt lat="56.429380" lon="-2.812300" />
+      <trkpt lat="56.430450" lon="-2.813160" />
+      <trkpt lat="56.432080" lon="-2.812950" />
+      <trkpt lat="56.432490" lon="-2.813090" />
+      <trkpt lat="56.433110" lon="-2.813010" />
+      <trkpt lat="56.434660" lon="-2.813600" />
+      <trkpt lat="56.435000" lon="-2.813570" />
+      <trkpt lat="56.435710" lon="-2.813880" />
+      <trkpt lat="56.436330" lon="-2.814360" />
+      <trkpt lat="56.437430" lon="-2.814510" />
+      <trkpt lat="56.438940" lon="-2.814970" />
+      <trkpt lat="56.440750" lon="-2.816410" />
+      <trkpt lat="56.441340" lon="-2.817540" />
+      <trkpt lat="56.442170" lon="-2.818780" />
+      <trkpt lat="56.442740" lon="-2.819920" />
+      <trkpt lat="56.443200" lon="-2.821340" />
+      <trkpt lat="56.443210" lon="-2.822290" />
+      <trkpt lat="56.442360" lon="-2.824340" />
+      <trkpt lat="56.441410" lon="-2.827530" />
+      <trkpt lat="56.441250" lon="-2.828910" />
+      <trkpt lat="56.440640" lon="-2.831560" />
+      <trkpt lat="56.440420" lon="-2.833120" />
+      <trkpt lat="56.440380" lon="-2.834520" />
+      <trkpt lat="56.439290" lon="-2.839570" />
+      <trkpt lat="56.438650" lon="-2.841520" />
+      <trkpt lat="56.438660" lon="-2.841970" />
+      <trkpt lat="56.438850" lon="-2.842670" />
+      <trkpt lat="56.438540" lon="-2.844460" />
+      <trkpt lat="56.438680" lon="-2.846470" />
+      <trkpt lat="56.438320" lon="-2.847870" />
+      <trkpt lat="56.438300" lon="-2.848930" />
+      <trkpt lat="56.438060" lon="-2.850650" />
+      <trkpt lat="56.437490" lon="-2.853870" />
+      <trkpt lat="56.437670" lon="-2.854630" />
+      <trkpt lat="56.437610" lon="-2.855380" />
+      <trkpt lat="56.437740" lon="-2.855880" />
+      <trkpt lat="56.437700" lon="-2.856310" />
+      <trkpt lat="56.439150" lon="-2.857530" />
+      <trkpt lat="56.439300" lon="-2.859550" />
+      <trkpt lat="56.439230" lon="-2.860350" />
+      <trkpt lat="56.439430" lon="-2.863600" />
+      <trkpt lat="56.439570" lon="-2.864390" />
+      <trkpt lat="56.440490" lon="-2.866510" />
+      <trkpt lat="56.441190" lon="-2.869550" />
+      <trkpt lat="56.442070" lon="-2.869010" />
+      <trkpt lat="56.442530" lon="-2.869100" />
+      <trkpt lat="56.442900" lon="-2.869650" />
+      <trkpt lat="56.443140" lon="-2.869790" />
+      <trkpt lat="56.444760" lon="-2.869460" />
+      <trkpt lat="56.445710" lon="-2.869860" />
+      <trkpt lat="56.445910" lon="-2.870470" />
+      <trkpt lat="56.446230" lon="-2.870620" />
+      <trkpt lat="56.447120" lon="-2.874190" />
+      <trkpt lat="56.446970" lon="-2.875360" />
+      <trkpt lat="56.447130" lon="-2.875410" />
+      <trkpt lat="56.448170" lon="-2.876850" />
+      <trkpt lat="56.449880" lon="-2.877410" />
+      <trkpt lat="56.450420" lon="-2.877940" />
+      <trkpt lat="56.450040" lon="-2.879060" />
+      <trkpt lat="56.449890" lon="-2.879000" />
+      <trkpt lat="56.449850" lon="-2.879170" />
+    </trkseg>
+  </trk>
+</gpx>

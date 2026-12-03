@@ -8,3 +8,4 @@ Personal walking route plans and itineraries.
 
 - [`fife-coastal-path/itinerary.md`](fife-coastal-path/itinerary.md) - Fife Coastal Path walking itinerary (Kincardine to Newburgh), staged plan with transport, hazards, parking, and route links.
 - [`fife-coastal-path/stages.geojson`](fife-coastal-path/stages.geojson) - one track per walking day, sliced from the signed OSM route. Regenerate with `node tools/build-stage-maps.mjs` after changing stage boundaries in the itinerary.
+- [`fife-coastal-path/gpx/`](fife-coastal-path/gpx/) - clean GPX 1.1 track per stage, generated alongside the GeoJSON and downloadable from each stage map. Regenerate with the same script.
