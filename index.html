@@ -277,6 +277,17 @@
     h2s[0].parentNode.insertBefore(details, h2s[0]);
   }
 
+  function openExternalLinksInNewTab(root) {
+    var links = (root || document).querySelectorAll('a[href^="http://"], a[href^="https://"]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].setAttribute("target", "_blank");
+      var rel = (links[i].getAttribute("rel") || "").trim();
+      if (!/\bnoopener\b/.test(rel)) {
+        links[i].setAttribute("rel", (rel ? rel + " " : "") + "noopener noreferrer");
+      }
+    }
+  }
+
   fetch("fife-coastal-path/itinerary.md", { cache: "no-store" })
     .then(function (res) {
       if (!res.ok) throw new Error(res.status + " " + res.statusText);
@@ -286,6 +297,7 @@
       content.innerHTML = marked.parse(md, { gfm: true, breaks: false });
       wrapTables(content);
       buildToc(content);
+      openExternalLinksInNewTab(content);
       var h1 = content.querySelector("h1");
       if (h1) h1.id = "top";
     })
