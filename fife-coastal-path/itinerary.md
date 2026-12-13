@@ -11,27 +11,27 @@ Verified December 2026 against the Fife Coast & Countryside Trust (FCCT) section
 
 ## 1. Walking stages
 
-Distances are path distances between the named points, derived from FCCT section totals and Walkhighlands kilometre chainage. They exclude detours to parking, shops and stations.
+Planned distances are path distances between the named points, derived from FCCT section totals and Walkhighlands kilometre chainage; they exclude detours to parking, shops and stations. Where a recorded GPX exists, the Miles value and cumulative total use the measured walk, with the original plan shown in parentheses. Cumulative totals use planned mileage for stages without a recorded track.
 
 | Day | Stage | Miles | Cumulative | Car parked at | Morning journey to start | Map | Photos |
 |---:|---|---:|---:|---|---|---|---|
-| 1 | Kincardine → Charlestown | 10.0 | 10.0 | Charlestown harbour | Taxi, or 6 + 8/8A via Dunfermline | [Map](https://glennh.github.io/routes/map.html?day=1) | [Album](https://photos.app.goo.gl/zQwgj2dgdmaJPQN86) |
-| 2 | Charlestown → Inverkeithing | 8.8 | 18.8 | Inverkeithing station | Train to Rosyth + 6/6A, or taxi | [Map](https://glennh.github.io/routes/map.html?day=2) | — |
-| 3 | Inverkeithing → Burntisland | 9.5 | 28.3 | Burntisland Beach | Train | [Map](https://glennh.github.io/routes/map.html?day=3) | — |
-| 4 | Burntisland → Kirkcaldy | 6.2 | 34.5 | Kirkcaldy | Train | [Map](https://glennh.github.io/routes/map.html?day=4) | — |
-| 5 | Kirkcaldy → Leven | 10.3 | 44.8 | Leven station | Train | [Map](https://glennh.github.io/routes/map.html?day=5) | — |
-| 6 | Leven → Elie | 9.3 | 54.1 | Elie Ruby Bay | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=6) | — |
-| 7 | Elie → Crail | 10.3 | 64.4 | Crail Nethergate | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=7) | — |
-| 8 | Crail → Kingsbarns | 5.9 | 70.3 | Kingsbarns Beach | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=8) | — |
-| 9 | Kingsbarns → St Andrews | 8.1 | 78.4 | St Andrews, Bruce Embankment | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=9) | — |
-| 10 | St Andrews → Leuchars | 5.6 | 84.0 | Leuchars station | 99 bus | [Map](https://glennh.github.io/routes/map.html?day=10) | — |
-| 11 | Leuchars → Tayport | 9.9 | 93.9 | Tayport | 42 bus | [Map](https://glennh.github.io/routes/map.html?day=11) | — |
-| 12 | Tayport → Balmerino | 7.1 | 101.0 | Balmerino Abbey | Pre-booked taxi | [Map](https://glennh.github.io/routes/map.html?day=12) | — |
-| 13 | Balmerino → Newburgh | 13.4 | 114.4 | Newburgh, Mugdrum Park | Pre-booked taxi | [Map](https://glennh.github.io/routes/map.html?day=13) | — |
+| 1 | Kincardine → Charlestown | 13.6 (10.0 planned) | 13.6 | Charlestown harbour | Taxi, or 6 + 8/8A via Dunfermline | [Map](https://glennh.github.io/routes/map.html?day=1) | [Album](https://photos.app.goo.gl/zQwgj2dgdmaJPQN86) |
+| 2 | Charlestown → Inverkeithing | 8.8 | 22.4 | Inverkeithing station | Train to Rosyth + 6/6A, or taxi | [Map](https://glennh.github.io/routes/map.html?day=2) | — |
+| 3 | Inverkeithing → Burntisland | 9.5 | 31.9 | Burntisland Beach | Train | [Map](https://glennh.github.io/routes/map.html?day=3) | — |
+| 4 | Burntisland → Kirkcaldy | 6.2 | 38.1 | Kirkcaldy | Train | [Map](https://glennh.github.io/routes/map.html?day=4) | — |
+| 5 | Kirkcaldy → Leven | 10.3 | 48.4 | Leven station | Train | [Map](https://glennh.github.io/routes/map.html?day=5) | — |
+| 6 | Leven → Elie | 9.3 | 57.7 | Elie Ruby Bay | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=6) | — |
+| 7 | Elie → Crail | 10.3 | 68.0 | Crail Nethergate | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=7) | — |
+| 8 | Crail → Kingsbarns | 5.9 | 73.9 | Kingsbarns Beach | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=8) | — |
+| 9 | Kingsbarns → St Andrews | 8.1 | 82.0 | St Andrews, Bruce Embankment | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=9) | — |
+| 10 | St Andrews → Leuchars | 5.6 | 87.6 | Leuchars station | 99 bus | [Map](https://glennh.github.io/routes/map.html?day=10) | — |
+| 11 | Leuchars → Tayport | 9.9 | 97.5 | Tayport | 42 bus | [Map](https://glennh.github.io/routes/map.html?day=11) | — |
+| 12 | Tayport → Balmerino | 7.1 | 104.6 | Balmerino Abbey | Pre-booked taxi | [Map](https://glennh.github.io/routes/map.html?day=12) | — |
+| 13 | Balmerino → Newburgh | 13.4 | 118.0 | Newburgh, Mugdrum Park | Pre-booked taxi | [Map](https://glennh.github.io/routes/map.html?day=13) | — |
 
 > **Map note:** each “Map” link opens an interactive map of **that day only**, traced from the signed route on Waymarked Trails (OpenStreetMap). The full 190 km route is linked from every stage map, and each stage map has a **Download GPX** button producing a clean route cut at the itinerary boundaries for **OS Maps** or **AllTrails** (in OS Maps: Routes → + → Import GPX). Prefer those rather than the FCCT GPX downloads, which currently contain a malformed waypoint with empty coordinates and are rejected by OS Maps as “invalid GPX”. Treat Google Maps endpoint directions as road-routing only.
 
-**Day 13 breaks the 10-mile rule:** at 13.4 miles it is hard to avoid without an awkward split nearby. Days 8 and 10 are short — deliberately, because they sit either side of the rough Fife Ness and Boarhills ground.
+**Day 13's planned distance exceeds the 10-mile target:** at 13.4 miles it is hard to avoid without an awkward split nearby. Day 1's recorded walk measured 13.6 miles against its 10.0-mile plan. Days 8 and 10 are short — deliberately, because they sit either side of the rough Fife Ness and Boarhills ground.
 
 ---
 

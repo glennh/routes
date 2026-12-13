@@ -57,11 +57,17 @@ function parseStages(markdown) {
     // walking-stage table has an arrow in the Stage column.
     if (!cells[2] || !cells[2].includes("→")) continue;
     const [from, to] = cells[2].split("→").map((s) => s.trim());
+    const mileage = /^(\d+(?:\.\d+)?)(?:\s+\((\d+(?:\.\d+)?) planned\))?$/.exec(
+      cells[3],
+    );
+    if (!mileage) {
+      throw new Error(`Invalid mileage for day ${day}: "${cells[3]}"`);
+    }
     stages.push({
       day,
       from,
       to,
-      miles: Number(cells[3]),
+      miles: Number(mileage[2] ?? mileage[1]),
       cumulative: Number(cells[4]),
       car: cells[5],
       morning: cells[6],
