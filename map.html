@@ -303,11 +303,22 @@
     target.classList.add("disabled");
   }
 
-  function render(feature) {
+  function render(feature, features) {
     var p = feature.properties;
     var coords = feature.geometry.coordinates.map(function (c) {
       return [c[1], c[0]];
     });
+    // Recorded walks use their measured length; later days accumulate any
+    // difference from the planned itinerary.
+    var miles = p.actual ? Number(p.geometryMiles) : Number(p.miles);
+    var cumulative = (features || [feature])
+      .filter(function (f) {
+        return f.properties.day <= p.day;
+      })
+      .reduce(function (sum, f) {
+        var fp = f.properties;
+        return sum + Number(fp.actual ? fp.geometryMiles : fp.miles);
+      }, 0);
 
     document.title =
       "Day " + p.day + " · " + p.from + " → " + p.to + " — Fife Coastal Path";
@@ -318,8 +329,8 @@
       ' <span class="arrow" aria-hidden="true">→</span> ' +
       escapeHtml(p.to);
     statsEl.innerHTML =
-      "<strong>" + Number(p.miles).toFixed(1) + " miles</strong> · " +
-      Number(p.cumulative).toFixed(1) + " miles cumulative";
+      "<strong>" + miles.toFixed(1) + " miles</strong> · " +
+      cumulative.toFixed(1) + " miles cumulative";
 
     carEl.textContent = p.car;
     morningEl.textContent = p.morning;
@@ -423,7 +434,7 @@
           return f.properties.day === day;
         })[0] || geojson.features[0];
       if (!feature) throw new Error("No stages found.");
-      render(feature);
+      render(feature, geojson.features);
     })
     .catch(function (err) {
       fail(err && err.message ? err.message : err);

@@ -3,6 +3,10 @@
  * Builds fife-coastal-path/stages.geojson: one LineString per walking day,
  * sliced from the signed Fife Coastal Path geometry on Waymarked Trails / OSM.
  *
+ * Recorded walks take precedence: if an actual GPS track for a day is present
+ * in fife-coastal-path/actual/ as day-NN-*.gpx, that day's geometry and GPX
+ * come from the recorded track instead of the planned line.
+ *
  * Stage names, mileages and notes are read from the itinerary Markdown so the
  * table stays the single source of truth. Run from anywhere:
  *
@@ -17,6 +21,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ITINERARY = path.join(ROOT, "fife-coastal-path", "itinerary.md");
 const OUT = path.join(ROOT, "fife-coastal-path", "stages.geojson");
 const GPX_DIR = path.join(ROOT, "fife-coastal-path", "gpx");
+const ACTUAL_DIR = path.join(ROOT, "fife-coastal-path", "actual");
 const SITE = "https://glennh.github.io/routes";
 const ROUTE_URL = "https://hiking.waymarkedtrails.org/api/v1/details/relation/10841122";
 const SIMPLIFY_METRES = 6;
@@ -93,6 +98,41 @@ function flattenRoute(route) {
     }
   }
   return points;
+}
+
+function parseGpxTrack(xml) {
+  // OS Maps exports a <trk>; fall back to route points if a track is absent.
+  const blocks =
+    xml.match(/<trkpt\b[^>]*>/g) ?? xml.match(/<rtept\b[^>]*>/g) ?? [];
+  const points = [];
+  for (const block of blocks) {
+    const lat = /\blat="([^"]+)"/.exec(block);
+    const lon = /\blon="([^"]+)"/.exec(block);
+    if (lat && lon) points.push([Number(lon[1]), Number(lat[1])]);
+  }
+  return points.filter(
+    ([lon, lat]) => Number.isFinite(lon) && Number.isFinite(lat),
+  );
+}
+
+async function actualTracks() {
+  const files = new Map();
+  let entries;
+  try {
+    entries = await readdir(ACTUAL_DIR);
+  } catch {
+    return files;
+  }
+  for (const file of entries.sort()) {
+    const match = /^day-(\d{2})-.+\.gpx$/i.exec(file);
+    if (!match) continue;
+    const day = Number(match[1]);
+    if (files.has(day)) {
+      throw new Error(`More than one actual GPX for day ${day} in ${ACTUAL_DIR}`);
+    }
+    files.set(day, path.join(ACTUAL_DIR, file));
+  }
+  return files;
 }
 
 function dedupe(points, toleranceMetres = 0.5) {
@@ -180,11 +220,15 @@ function gpxFilename(feature) {
 function buildGpx(feature) {
   const p = feature.properties;
   const name = `Day ${p.day} · ${p.from} → ${p.to}`;
-  const desc =
-    `Fife Coastal Path, stage ${p.day} of 13: ${p.from} to ${p.to}, ` +
-    `${p.miles} planned miles. Route traced from the signed path in ` +
-    `OpenStreetMap (ODbL); the walked line may differ slightly from the ` +
-    `planned mileage. Stage map: ${SITE}/map.html?day=${p.day}`;
+  const desc = p.actual
+    ? `Fife Coastal Path, stage ${p.day} of 13: ${p.from} to ${p.to}, ` +
+      `actual walked track (${p.geometryMiles} miles; ${p.miles} planned). ` +
+      `Recorded on the walk, so it may include detours from the planned line. ` +
+      `Stage map: ${SITE}/map.html?day=${p.day}`
+    : `Fife Coastal Path, stage ${p.day} of 13: ${p.from} to ${p.to}, ` +
+      `${p.miles} planned miles. Route traced from the signed path in ` +
+      `OpenStreetMap (ODbL); the walked line may differ slightly from the ` +
+      `planned mileage. Stage map: ${SITE}/map.html?day=${p.day}`;
   const points = feature.geometry.coordinates
     .map(
       ([lon, lat]) =>
@@ -232,6 +276,13 @@ async function main() {
     `Route: ${all.length} points, ${(cumulative.at(-1) / 1000).toFixed(1)} km`,
   );
 
+  const actualFiles = await actualTracks();
+  if (actualFiles.size) {
+    console.log(
+      `Actual tracks: day ${[...actualFiles.keys()].sort((a, b) => a - b).join(", ")}`,
+    );
+  }
+
   const features = [];
   let boundary = 0;
   let expectedFrom = null;
@@ -266,9 +317,24 @@ async function main() {
 
     const startOffset = haversineMetres(all[startIndex], startPoint);
     const endOffset = haversineMetres(all[endIndex], endPoint);
-    const slice = dedupe(all.slice(startIndex, endIndex + 1));
+    let slice = dedupe(all.slice(startIndex, endIndex + 1));
+    let lengthKm = (cumulative[endIndex] - cumulative[startIndex]) / 1000;
+
+    // A recorded walk replaces the planned line for that day.
+    const actualFile = actualFiles.get(stage.day);
+    if (actualFile) {
+      const track = dedupe(parseGpxTrack(await readFile(actualFile, "utf8")));
+      if (track.length < 2) {
+        throw new Error(`Day ${stage.day}: no track points in ${actualFile}`);
+      }
+      slice = track;
+      lengthKm = 0;
+      for (let i = 1; i < track.length; i++) {
+        lengthKm += haversineMetres(track[i - 1], track[i]) / 1000;
+      }
+    }
+
     const simplified = simplify(slice, SIMPLIFY_METRES);
-    const lengthKm = (cumulative[endIndex] - cumulative[startIndex]) / 1000;
     const gpxFile = gpxFilename({
       properties: { day: stage.day, from: stage.from, to: stage.to },
     });
@@ -283,10 +349,11 @@ async function main() {
         cumulative: stage.cumulative,
         car: stage.car,
         morning: stage.morning,
-        start: all[startIndex].map(round5),
-        end: all[endIndex].map(round5),
+        start: slice[0].map(round5),
+        end: slice[slice.length - 1].map(round5),
         geometryMiles: Math.round((lengthKm * 0.621371) * 10) / 10,
         gpx: "fife-coastal-path/gpx/" + gpxFile,
+        ...(actualFile ? { actual: true } : {}),
       },
       geometry: {
         type: "LineString",
@@ -296,8 +363,12 @@ async function main() {
 
     console.log(
       `Day ${String(stage.day).padStart(2)} ${stage.from} -> ${stage.to}: ` +
-        `${stage.miles} mi (geometry ${(lengthKm * 0.621371).toFixed(1)} mi), ` +
-        `${simplified.length} points, endpoints ${startOffset.toFixed(0)}/${endOffset.toFixed(0)} m off`,
+        `${stage.miles} mi` +
+        (actualFile
+          ? `, actual track ${(lengthKm * 0.621371).toFixed(1)} mi, ${simplified.length} points`
+          : ` (geometry ${(lengthKm * 0.621371).toFixed(1)} mi), ` +
+            `${simplified.length} points, endpoints ` +
+            `${startOffset.toFixed(0)}/${endOffset.toFixed(0)} m off`),
     );
     boundary = endIndex;
     expectedFrom = stage.to;
@@ -310,6 +381,9 @@ async function main() {
       source: "OpenStreetMap contributors, via Waymarked Trails",
       license: "ODbL 1.0",
       route: "https://hiking.waymarkedtrails.org/#route?id=10841122",
+      actualStages: features
+        .filter((f) => f.properties.actual)
+        .map((f) => f.properties.day),
     },
     features,
   };
