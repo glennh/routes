@@ -19,6 +19,7 @@ Estimated times use the Day 1 actual pace — 13.6 miles in 5h 43m, or ~2.4 mph 
 |---:|---|---:|---:|---:|---|---|---|---|
 | 1 | Kincardine → Charlestown | 13.6 (10.0 planned) | 13.6 | 5h 43m (actual) | Charlestown harbour | Taxi, or 6 + 8/8A via Dunfermline | [Map](https://glennh.github.io/routes/map.html?day=1) | [Album](https://photos.app.goo.gl/zQwgj2dgdmaJPQN86) |
 | 2 | Charlestown → Inverkeithing | 8.8 | 22.4 | ~3h 42m | Inverkeithing station | Train to Rosyth + 6/6A, or taxi | [Map](https://glennh.github.io/routes/map.html?day=2) | — |
+| 2a | Charlestown → Ferrytoll Park & Ride | 9.6 | 23.2 | ~4h 2m | Ferrytoll Park & Ride | 6/6A bus from Ferrytoll P&R, or taxi | [Map](https://glennh.github.io/routes/map.html?day=2a) | — |
 | 3 | Inverkeithing → Burntisland | 9.5 | 31.9 | ~4h 0m | Burntisland Beach | Train | [Map](https://glennh.github.io/routes/map.html?day=3) | — |
 | 4 | Burntisland → Kirkcaldy | 6.2 | 38.1 | ~2h 36m | Kirkcaldy | Train | [Map](https://glennh.github.io/routes/map.html?day=4) | — |
 | 5 | Kirkcaldy → Leven | 10.3 | 48.4 | ~4h 20m | Leven station | Train | [Map](https://glennh.github.io/routes/map.html?day=5) | — |
@@ -32,6 +33,8 @@ Estimated times use the Day 1 actual pace — 13.6 miles in 5h 43m, or ~2.4 mph 
 | 13 | Balmerino → Newburgh | 13.4 | 118.0 | ~5h 38m | Newburgh, Mugdrum Park | Pre-booked taxi | [Map](https://glennh.github.io/routes/map.html?day=13) | — |
 
 > **Map note:** each “Map” link opens an interactive map of **that day only**, traced from the signed route on Waymarked Trails (OpenStreetMap). The full 190 km route is linked from every stage map, and each stage map has a **Download GPX** button producing a clean route cut at the itinerary boundaries for **OS Maps** or **AllTrails** (in OS Maps: Routes → + → Import GPX). Prefer those rather than the FCCT GPX downloads, which currently contain a malformed waypoint with empty coordinates and are rejected by OS Maps as “invalid GPX”. Treat Google Maps endpoint directions as road-routing only.
+
+**Day 2a** is an alternative to Day 2: park free at Ferrytoll Park & Ride (1,042 spaces, no maximum stay), take the 6/6A bus to Charlestown, and walk back to Ferrytoll instead of Inverkeithing station. It adds about 0.8 mile to the day; its cumulative total assumes replacing Day 2.
 
 **Day 13's planned distance exceeds the 10-mile target:** at 13.4 miles it is hard to avoid without an awkward split nearby. Day 1's recorded walk measured 13.6 miles against its 10.0-mile plan. Days 8 and 10 are short — deliberately, because they sit either side of the rough Fife Ness and Boarhills ground.
 

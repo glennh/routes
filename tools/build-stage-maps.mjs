@@ -43,15 +43,88 @@ const WAYPOINTS = {
   Tayport: [-2.8807, 56.4491],
   Balmerino: [-3.0413, 56.4099],
   Newburgh: [-3.2491, 56.3494],
+  "Ferrytoll Park & Ride": [-3.40618, 56.02263],
+};
+
+// Walking links from the signed path to endpoints just off it.
+// Ferrytoll Park & Ride is reached from the Inverkeithing end of stage 2 via
+// King Street, Bank Street, Queen Street and Hope Street (B981).
+const OFFROUTE_CONNECTORS = {
+  "Ferrytoll Park & Ride": {
+    from: "Inverkeithing",
+    points: [
+      [-3.39476, 56.03161],
+      [-3.39528, 56.03157],
+      [-3.39538, 56.03156],
+      [-3.39581, 56.03152],
+      [-3.39615, 56.03146],
+      [-3.39620, 56.03140],
+      [-3.39631, 56.03134],
+      [-3.39679, 56.03118],
+      [-3.39743, 56.03086],
+      [-3.39754, 56.03079],
+      [-3.39771, 56.03066],
+      [-3.39833, 56.03005],
+      [-3.39838, 56.02997],
+      [-3.39863, 56.02976],
+      [-3.39881, 56.02966],
+      [-3.39901, 56.02955],
+      [-3.39916, 56.02962],
+      [-3.39937, 56.02949],
+      [-3.39974, 56.02925],
+      [-3.39989, 56.02916],
+      [-3.40002, 56.02907],
+      [-3.40015, 56.02899],
+      [-3.40033, 56.02887],
+      [-3.40034, 56.02886],
+      [-3.40061, 56.02867],
+      [-3.40092, 56.02846],
+      [-3.40106, 56.02835],
+      [-3.40112, 56.02831],
+      [-3.40143, 56.02807],
+      [-3.40167, 56.02786],
+      [-3.40190, 56.02766],
+      [-3.40219, 56.02735],
+      [-3.40238, 56.02710],
+      [-3.40271, 56.02657],
+      [-3.40301, 56.02600],
+      [-3.40311, 56.02577],
+      [-3.40313, 56.02571],
+      [-3.40316, 56.02562],
+      [-3.40327, 56.02529],
+      [-3.40345, 56.02490],
+      [-3.40399, 56.02412],
+      [-3.40408, 56.02400],
+      [-3.40409, 56.02398],
+      [-3.40430, 56.02368],
+      [-3.40435, 56.02361],
+      [-3.40480, 56.02300],
+      [-3.40486, 56.02298],
+      [-3.40502, 56.02288],
+      [-3.40508, 56.02291],
+      [-3.40530, 56.02283],
+      [-3.40543, 56.02283],
+      [-3.40579, 56.02281],
+      [-3.40596, 56.02282],
+      [-3.40610, 56.02283],
+      [-3.40612, 56.02277],
+      [-3.40613, 56.02273],
+      [-3.40616, 56.02271],
+      [-3.40616, 56.02269],
+      [-3.40618, 56.02263],
+    ],
+  },
 };
 
 function parseStages(markdown) {
   const stages = [];
   for (const line of markdown.split(/\r?\n/)) {
-    if (!/^\|\s*\d+\s*\|/.test(line)) continue;
+    const idMatch = /^\|\s*(\d+[a-z]?)\s*\|/.exec(line);
+    if (!idMatch) continue;
     const cells = line.split("|").map((c) => c.trim());
-    // ["", day, stage, miles, cumulative, car, morning, map, ""]
-    const day = Number(cells[1]);
+    // ["", id, stage, miles, cumulative, est. time, car, morning, map, photos, ""]
+    const id = idMatch[1];
+    const day = Number(id.match(/^\d+/)[0]);
     if (!Number.isInteger(day) || day < 1) continue;
     // Other tables in the document also start rows with numbers; only the
     // walking-stage table has an arrow in the Stage column.
@@ -61,20 +134,32 @@ function parseStages(markdown) {
       cells[3],
     );
     if (!mileage) {
-      throw new Error(`Invalid mileage for day ${day}: "${cells[3]}"`);
+      throw new Error(`Invalid mileage for day ${id}: "${cells[3]}"`);
+    }
+    const cumulative = Number(cells[4]);
+    if (!Number.isFinite(cumulative)) {
+      throw new Error(`Invalid cumulative mileage for day ${id}: "${cells[4]}"`);
     }
     stages.push({
+      id,
       day,
+      alt: id !== String(day),
       from,
       to,
       miles: Number(mileage[2] ?? mileage[1]),
-      cumulative: Number(cells[4]),
-      car: cells[5],
-      morning: cells[6],
+      cumulative,
+      estTime: cells[5],
+      car: cells[6],
+      morning: cells[7],
     });
   }
   if (!stages.length) throw new Error("No stage rows found in itinerary.md");
-  stages.sort((a, b) => a.day - b.day);
+  stages.sort(
+    (a, b) =>
+      a.day - b.day ||
+      Number(a.alt) - Number(b.alt) ||
+      a.id.localeCompare(b.id),
+  );
   return stages;
 }
 
@@ -219,22 +304,26 @@ function xmlEscape(value) {
 
 function gpxFilename(feature) {
   const p = feature.properties;
-  const day = String(p.day).padStart(2, "0");
-  return `day-${day}-${slug(p.from)}-to-${slug(p.to)}.gpx`;
+  const id = String(p.id ?? p.day).padStart(2, "0");
+  return `day-${id}-${slug(p.from)}-to-${slug(p.to)}.gpx`;
 }
 
 function buildGpx(feature) {
   const p = feature.properties;
-  const name = `Day ${p.day} · ${p.from} → ${p.to}`;
+  const id = p.id ?? p.day;
+  const name = `Day ${id} · ${p.from} → ${p.to}`;
+  const stageNote = p.alt
+    ? `alternative to stage ${p.day}`
+    : `stage ${id} of 13`;
   const desc = p.actual
-    ? `Fife Coastal Path, stage ${p.day} of 13: ${p.from} to ${p.to}, ` +
+    ? `Fife Coastal Path, ${stageNote}: ${p.from} to ${p.to}, ` +
       `actual walked track (${p.geometryMiles} miles; ${p.miles} planned). ` +
       `Recorded on the walk, so it may include detours from the planned line. ` +
-      `Stage map: ${SITE}/map.html?day=${p.day}`
-    : `Fife Coastal Path, stage ${p.day} of 13: ${p.from} to ${p.to}, ` +
+      `Stage map: ${SITE}/map.html?day=${id}`
+    : `Fife Coastal Path, ${stageNote}: ${p.from} to ${p.to}, ` +
       `${p.miles} planned miles. Route traced from the signed path in ` +
       `OpenStreetMap (ODbL); the walked line may differ slightly from the ` +
-      `planned mileage. Stage map: ${SITE}/map.html?day=${p.day}`;
+      `planned mileage. Stage map: ${SITE}/map.html?day=${id}`;
   const points = feature.geometry.coordinates
     .map(
       ([lon, lat]) =>
@@ -295,30 +384,38 @@ async function main() {
 
   for (let s = 0; s < stages.length; s++) {
     const stage = stages[s];
-    if (expectedFrom && stage.from !== expectedFrom) {
+    const connector = OFFROUTE_CONNECTORS[stage.to];
+    if (!stage.alt && expectedFrom && stage.from !== expectedFrom) {
       throw new Error(
-        `Day ${stage.day} starts at "${stage.from}" but previous day ended at "${expectedFrom}"`,
+        `Day ${stage.id} starts at "${stage.from}" but previous day ended at "${expectedFrom}"`,
       );
     }
     const startPoint = WAYPOINTS[stage.from];
-    const endPoint = WAYPOINTS[stage.to];
+    const routeEndName = connector ? connector.from : stage.to;
+    const endPoint = WAYPOINTS[routeEndName];
     if (!startPoint) throw new Error(`No waypoint for "${stage.from}"`);
-    if (!endPoint) throw new Error(`No waypoint for "${stage.to}"`);
+    if (!endPoint) throw new Error(`No waypoint for "${routeEndName}"`);
 
     let startIndex;
     let endIndex;
-    if (s === 0) {
-      startIndex = 0;
-    } else {
-      startIndex = nearestIndex(all, startPoint, boundary).index;
-    }
-    if (s === stages.length - 1) {
-      endIndex = all.length - 1;
-    } else {
+    if (stage.alt) {
+      const start = nearestIndex(all, startPoint, 0).index;
+      startIndex = start;
       endIndex = nearestIndex(all, endPoint, startIndex + 1).index;
+    } else {
+      if (s === 0) {
+        startIndex = 0;
+      } else {
+        startIndex = nearestIndex(all, startPoint, boundary).index;
+      }
+      if (s === stages.length - 1) {
+        endIndex = all.length - 1;
+      } else {
+        endIndex = nearestIndex(all, endPoint, startIndex + 1).index;
+      }
     }
     if (endIndex <= startIndex) {
-      throw new Error(`Day ${stage.day}: empty slice`);
+      throw new Error(`Day ${stage.id}: empty slice`);
     }
 
     const startOffset = haversineMetres(all[startIndex], startPoint);
@@ -326,12 +423,20 @@ async function main() {
     let slice = dedupe(all.slice(startIndex, endIndex + 1));
     let lengthKm = (cumulative[endIndex] - cumulative[startIndex]) / 1000;
 
+    if (connector) {
+      const linkPoints = dedupe([slice[slice.length - 1], ...connector.points]);
+      for (let i = 1; i < linkPoints.length; i++) {
+        lengthKm += haversineMetres(linkPoints[i - 1], linkPoints[i]) / 1000;
+      }
+      slice = dedupe(slice.concat(linkPoints));
+    }
+
     // A recorded walk replaces the planned line for that day.
-    const actualFile = actualFiles.get(stage.day);
+    const actualFile = stage.alt ? null : actualFiles.get(stage.day);
     if (actualFile) {
       const track = dedupe(parseGpxTrack(await readFile(actualFile, "utf8")));
       if (track.length < 2) {
-        throw new Error(`Day ${stage.day}: no track points in ${actualFile}`);
+        throw new Error(`Day ${stage.id}: no track points in ${actualFile}`);
       }
       slice = track;
       lengthKm = 0;
@@ -342,23 +447,26 @@ async function main() {
 
     const simplified = simplify(slice, SIMPLIFY_METRES);
     const gpxFile = gpxFilename({
-      properties: { day: stage.day, from: stage.from, to: stage.to },
+      properties: { id: stage.id, day: stage.day, from: stage.from, to: stage.to },
     });
 
     features.push({
       type: "Feature",
       properties: {
+        id: stage.id,
         day: stage.day,
         from: stage.from,
         to: stage.to,
         miles: stage.miles,
         cumulative: stage.cumulative,
+        estTime: stage.estTime,
         car: stage.car,
         morning: stage.morning,
         start: slice[0].map(round5),
         end: slice[slice.length - 1].map(round5),
         geometryMiles: Math.round((lengthKm * 0.621371) * 10) / 10,
         gpx: "fife-coastal-path/gpx/" + gpxFile,
+        ...(stage.alt ? { alt: true } : {}),
         ...(actualFile ? { actual: true } : {}),
       },
       geometry: {
@@ -368,7 +476,7 @@ async function main() {
     });
 
     console.log(
-      `Day ${String(stage.day).padStart(2)} ${stage.from} -> ${stage.to}: ` +
+      `Day ${String(stage.id).padEnd(3)} ${stage.from} -> ${stage.to}: ` +
         `${stage.miles} mi` +
         (actualFile
           ? `, actual track ${(lengthKm * 0.621371).toFixed(1)} mi, ${simplified.length} points`
@@ -376,8 +484,10 @@ async function main() {
             `${simplified.length} points, endpoints ` +
             `${startOffset.toFixed(0)}/${endOffset.toFixed(0)} m off`),
     );
-    boundary = endIndex;
-    expectedFrom = stage.to;
+    if (!stage.alt) {
+      boundary = endIndex;
+      expectedFrom = stage.to;
+    }
   }
 
   const geojson = {

@@ -246,7 +246,8 @@
     </nav>
     <p class="note">
       The line follows the signed Fife Coastal Path between the two places named
-      for this day. Planned miles are measured between those places and exclude
+      for this day; alternative endpoints add a short walking link off the
+      signed path. Planned miles are measured between those places and exclude
       short detours to parking, shops and stations.
       <strong>Download GPX</strong> gives a clean route for this day for OS Maps,
       AllTrails or a GPS watch (in OS Maps: Routes → + → Import GPX).
@@ -263,10 +264,8 @@
 
   var TOTAL_DAYS = 13;
   var params = new URLSearchParams(window.location.search);
-  var requested = parseInt(params.get("day"), 10);
-  var day = Number.isFinite(requested)
-    ? Math.min(TOTAL_DAYS, Math.max(1, requested))
-    : 1;
+  var requested = (params.get("day") || "").trim().toLowerCase();
+  var stageId = /^\d+[a-z]?$/.test(requested) ? requested : "1";
 
   var titleEl = document.getElementById("title");
   var kickerEl = document.getElementById("kicker");
@@ -289,9 +288,9 @@
       "Open the full route on Waymarked Trails</a>.";
   }
 
-  function placeLink(target, label, stageDay) {
+  function placeLink(target, label, targetStage) {
     target.textContent = label;
-    target.href = "map.html?day=" + stageDay;
+    target.href = "map.html?day=" + encodeURIComponent(targetStage);
     target.removeAttribute("aria-disabled");
     target.classList.remove("disabled");
   }
@@ -303,28 +302,46 @@
     target.classList.add("disabled");
   }
 
+  function featureId(feature) {
+    return String(feature.properties.id || feature.properties.day);
+  }
+
+  function stageMiles(feature) {
+    var fp = feature.properties;
+    return Number(fp.actual ? fp.geometryMiles : fp.miles);
+  }
+
   function render(feature, features) {
     var p = feature.properties;
+    var id = featureId(feature);
     var coords = feature.geometry.coordinates.map(function (c) {
       return [c[1], c[0]];
     });
     // Recorded walks use their measured length; later days accumulate any
-    // difference from the planned itinerary.
-    var miles = p.actual ? Number(p.geometryMiles) : Number(p.miles);
-    var cumulative = (features || [feature])
+    // difference from the planned itinerary. Alternate stages replace their
+    // base day rather than adding to it.
+    var allFeatures = features || [feature];
+    var mainFeatures = allFeatures
+      .filter(function (f) { return !f.properties.alt; })
+      .sort(function (a, b) {
+        return Number(a.properties.day) - Number(b.properties.day);
+      });
+    var miles = stageMiles(feature);
+    var cumulative = mainFeatures
       .filter(function (f) {
-        return f.properties.day <= p.day;
+        var fd = Number(f.properties.day);
+        return p.alt ? fd < Number(p.day) : fd <= Number(p.day);
       })
       .reduce(function (sum, f) {
-        var fp = f.properties;
-        return sum + Number(fp.actual ? fp.geometryMiles : fp.miles);
-      }, 0);
+        return sum + stageMiles(f);
+      }, p.alt ? miles : 0);
 
     document.title =
-      "Day " + p.day + " · " + p.from + " → " + p.to + " — Fife Coastal Path";
-    kickerEl.textContent = "Fife Coastal Path · Day " + p.day + " of " + TOTAL_DAYS;
+      "Day " + id + " · " + p.from + " → " + p.to + " — Fife Coastal Path";
+    kickerEl.textContent =
+      "Fife Coastal Path · Day " + id + (p.alt ? " (alternative)" : " of " + TOTAL_DAYS);
     titleEl.innerHTML =
-      "Day " + p.day + " · " +
+      "Day " + escapeHtml(id) + " · " +
       escapeHtml(p.from) +
       ' <span class="arrow" aria-hidden="true">→</span> ' +
       escapeHtml(p.to);
@@ -335,13 +352,30 @@
     carEl.textContent = p.car;
     morningEl.textContent = p.morning;
 
-    if (p.day > 1) {
-      placeLink(prevEl, "← Day " + (p.day - 1), p.day - 1);
+    var prevFeature = null;
+    var nextFeature = null;
+    if (p.alt) {
+      mainFeatures.forEach(function (f) {
+        var fd = Number(f.properties.day);
+        if (fd === Number(p.day)) prevFeature = f;
+        if (!nextFeature && fd > Number(p.day)) nextFeature = f;
+      });
+    } else {
+      var index = id === "undefined"
+        ? -1
+        : mainFeatures.map(featureId).indexOf(id);
+      if (index > 0) prevFeature = mainFeatures[index - 1];
+      if (index >= 0 && index < mainFeatures.length - 1) {
+        nextFeature = mainFeatures[index + 1];
+      }
+    }
+    if (prevFeature) {
+      placeLink(prevEl, "← Day " + featureId(prevFeature), featureId(prevFeature));
     } else {
       disableLink(prevEl, "← Previous day");
     }
-    if (p.day < TOTAL_DAYS) {
-      placeLink(nextEl, "Day " + (p.day + 1) + " →", p.day + 1);
+    if (nextFeature) {
+      placeLink(nextEl, "Day " + featureId(nextFeature) + " →", featureId(nextFeature));
     } else {
       disableLink(nextEl, "Next day →");
     }
@@ -355,7 +389,7 @@
 
     mapEl.setAttribute(
       "aria-label",
-      "Map of day " + p.day + ": " + p.from + " to " + p.to
+      "Map of day " + id + ": " + p.from + " to " + p.to
     );
 
     var map = L.map(mapEl, {
@@ -431,7 +465,7 @@
     .then(function (geojson) {
       var feature =
         geojson.features.filter(function (f) {
-          return f.properties.day === day;
+          return featureId(f) === stageId;
         })[0] || geojson.features[0];
       if (!feature) throw new Error("No stages found.");
       render(feature, geojson.features);
