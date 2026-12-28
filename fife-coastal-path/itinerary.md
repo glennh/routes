@@ -39,7 +39,15 @@ Estimated times use the Day 1 actual pace — 13.6 miles in 5h 43m, or ~2.4 mph 
 
 ---
 
-## 2. Transport reference
+## 2. Cumulative progress
+
+<div id="progress" class="progress">
+  <p class="loading">Loading cumulative progress…</p>
+</div>
+
+---
+
+## 3. Transport reference
 
 All services below were current in the timetables checked in December 2026. Frequencies are indicative; school-day and seasonal variations apply.
 
@@ -70,7 +78,7 @@ All services below were current in the timetables checked in December 2026. Freq
 
 ---
 
-## 3. Tides, erosion and route hazards
+## 4. Tides, erosion and route hazards
 
 This is the part most likely to spoil a day, and it clusters in Days 7–9 and 11.
 
@@ -88,7 +96,7 @@ Plan Days 8 and 9 around a **falling tide**, not a fixed clock. If the Boarhills
 
 ---
 
-## 4. Parking
+## 5. Parking
 
 All of these need checking on the day: charges, height barriers, event closures and overnight rules.
 
@@ -110,7 +118,7 @@ All of these need checking on the day: charges, height barriers, event closures 
 
 ---
 
-## 5. Before each walk
+## 6. Before each walk
 
 - [ ] Check the FCCT red notice bar for closures (currently: Leven promenade toilets shut for path works, Elie Ruby Bay Elsan point closed)
 - [ ] Check tide times for the day's tidal sections
@@ -122,7 +130,7 @@ All of these need checking on the day: charges, height barriers, event closures 
 
 ---
 
-## 6. Sources
+## 7. Sources
 
 - Fife Coast & Countryside Trust, Fife Coastal Path section pages (distances, tide and erosion notes, current notices) — fifecoastandcountrysidetrust.co.uk/walks/fife-coastal-path
 - Walkhighlands, Fife Coastal Path (kilometre chainage and stage breakdown) — walkhighlands.co.uk/fife-stirling/fife-coastal-path.shtml

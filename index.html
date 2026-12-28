@@ -7,6 +7,7 @@
 <meta name="description" content="Fife Coastal Path walking itinerary: 13 stages from Kincardine to Newburgh, with transport, parking, tide and hazard notes.">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12161a" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
 <style>
   :root {
     --bg: #fbfaf7;
@@ -174,11 +175,47 @@
     color: var(--muted);
     font-size: .85rem;
   }
+  .progress-summary {
+    margin: 0 0 .65rem;
+    color: var(--muted);
+    font-size: .92rem;
+  }
+  .progress-summary strong { color: var(--fg); }
+  #progress-map {
+    height: min(58vh, 480px);
+    min-height: 300px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--code-bg);
+    overflow: hidden;
+    z-index: 1;
+  }
+  .progress-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem 1.1rem;
+    margin: .65rem 0 0;
+    color: var(--muted);
+    font-size: .82rem;
+  }
+  .progress-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+  .progress-key {
+    display: inline-block;
+    width: 1.6rem;
+    border-top: 4px solid var(--accent);
+    border-radius: 2px;
+  }
+  .progress-key.todo {
+    border-top: 3px dashed var(--muted);
+    opacity: .85;
+  }
   @media (max-width: 640px) {
     main { padding: 1rem .8rem 3rem; }
     .topbar-inner { padding: .55rem .8rem; }
     table { font-size: .8rem; }
     th, td { padding: .45rem .5rem; }
+    #progress-map { height: 52vh; min-height: 260px; }
   }
   @media print {
     .topbar, .toc, .no-print { display: none !important; }
@@ -208,6 +245,7 @@
   <a href="#top">Back to top</a>
 </footer>
 
+<script src="assets/leaflet/leaflet.js"></script>
 <script src="assets/marked.min.js"></script>
 <script>
 (function () {
@@ -288,6 +326,157 @@
     }
   }
 
+  function renderProgress(geojson) {
+    var mount = document.getElementById("progress");
+    if (!mount) return;
+    var features = (geojson.features || [])
+      .filter(function (f) { return !f.properties.alt; })
+      .sort(function (a, b) {
+        return Number(a.properties.day) - Number(b.properties.day);
+      });
+    if (!features.length) throw new Error("No stages found.");
+    if (!window.L) throw new Error("Leaflet failed to load.");
+
+    function milesOf(f) {
+      var p = f.properties;
+      return Number(p.actual ? p.geometryMiles : p.miles) || 0;
+    }
+    function daysLabel(days) {
+      if (!days.length) return "None";
+      var sorted = days.slice().sort(function (a, b) { return a - b; });
+      var ranges = [];
+      var start = sorted[0];
+      var prev = sorted[0];
+      for (var i = 1; i < sorted.length; i++) {
+        if (sorted[i] === prev + 1) {
+          prev = sorted[i];
+        } else {
+          ranges.push([start, prev]);
+          start = prev = sorted[i];
+        }
+      }
+      ranges.push([start, prev]);
+      return ranges.map(function (r) {
+        return r[0] === r[1]
+          ? "Day " + r[0]
+          : "Days " + r[0] + "–" + r[1];
+      }).join(", ");
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    var completed = features.filter(function (f) {
+      return Boolean(f.properties.completed || f.properties.actual);
+    });
+    var remaining = features.filter(function (f) {
+      return completed.indexOf(f) === -1;
+    });
+    var doneMiles = completed.reduce(function (sum, f) { return sum + milesOf(f); }, 0);
+    var totalMiles = features.reduce(function (sum, f) { return sum + milesOf(f); }, 0);
+    var percent = totalMiles ? Math.round((doneMiles / totalMiles) * 100) : 0;
+
+    mount.innerHTML =
+      '<p class="progress-summary">' +
+        '<strong>' + completed.length + ' of ' + features.length + ' days completed</strong>' +
+        ' · ' + doneMiles.toFixed(1) + ' of ' + totalMiles.toFixed(1) + ' miles walked (' + percent + '%)' +
+      '</p>' +
+      '<div id="progress-map" role="region" aria-label="Map showing completed and remaining stages of the Fife Coastal Path"></div>' +
+      '<p class="progress-legend">' +
+        '<span><i class="progress-key"></i> Completed: ' + daysLabel(completed.map(function (f) { return f.properties.day; })) + '</span>' +
+        '<span><i class="progress-key todo"></i> Still to do: ' + daysLabel(remaining.map(function (f) { return f.properties.day; })) + '</span>' +
+      '</p>';
+
+    var styles = getComputedStyle(document.documentElement);
+    var doneColor = (styles.getPropertyValue("--accent") || "").trim() || "#0f766e";
+    var todoColor = (styles.getPropertyValue("--muted") || "").trim() || "#6b7280";
+    var map = L.map("progress-map", {
+      zoomControl: true,
+      scrollWheelZoom: false,
+      attributionControl: true
+    });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    var bounds = L.latLngBounds();
+    features.forEach(function (feature) {
+      var coords = feature.geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
+      L.polyline(coords, {
+        color: "#ffffff",
+        weight: 8,
+        opacity: 0.82,
+        lineJoin: "round",
+        lineCap: "round"
+      }).addTo(map);
+      coords.forEach(function (c) { bounds.extend(c); });
+    });
+
+    features.forEach(function (feature) {
+      var p = feature.properties;
+      var coords = feature.geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
+      var isDone = completed.indexOf(feature) !== -1;
+      var miles = milesOf(feature);
+      var line = L.polyline(coords, {
+        color: isDone ? doneColor : todoColor,
+        weight: isDone ? 5 : 3.5,
+        opacity: isDone ? 0.96 : 0.78,
+        dashArray: isDone ? null : "7 7",
+        lineJoin: "round",
+        lineCap: "round"
+      }).addTo(map);
+      line.bindPopup(
+        "<strong>Day " + escapeHtml(p.day) + " · " +
+        escapeHtml(p.from) + " → " + escapeHtml(p.to) + "</strong><br>" +
+        miles.toFixed(1) + " miles · " + (isDone ? "Completed" : "Still to do") +
+        '<br><a href="map.html?day=' + encodeURIComponent(p.id) + '">Open day map →</a>'
+      );
+      line.on("mouseover", function () { this.setStyle({ weight: isDone ? 6 : 5 }); });
+      line.on("mouseout", function () { this.setStyle({ weight: isDone ? 5 : 3.5 }); });
+    });
+
+    function endpoint(latlng, label, fill) {
+      return L.circleMarker(latlng, {
+        radius: 6,
+        weight: 2,
+        color: "#ffffff",
+        fillColor: fill,
+        fillOpacity: 1
+      }).addTo(map).bindPopup("<strong>" + label + "</strong>");
+    }
+    var first = features[0];
+    var last = features[features.length - 1];
+    endpoint([first.properties.start[1], first.properties.start[0]], "Start · " + escapeHtml(first.properties.from), doneColor);
+    endpoint([last.properties.end[1], last.properties.end[0]], "Finish · " + escapeHtml(last.properties.to), "#c2410c");
+
+    map.fitBounds(bounds, { padding: [24, 24] });
+    L.control.scale({ imperial: true, metric: true, position: "topright" }).addTo(map);
+    window.addEventListener("resize", function () { map.invalidateSize(); });
+  }
+
+  function loadProgress() {
+    var mount = document.getElementById("progress");
+    if (!mount) return;
+    fetch("fife-coastal-path/stages.geojson", { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.status + " " + res.statusText);
+        return res.json();
+      })
+      .then(renderProgress)
+      .catch(function (err) {
+        mount.innerHTML =
+          '<div class="error"><strong>Couldn’t load cumulative progress.</strong><br>' +
+          String(err && err.message ? err.message : err) + '</div>';
+      });
+  }
+
   fetch("fife-coastal-path/itinerary.md", { cache: "no-store" })
     .then(function (res) {
       if (!res.ok) throw new Error(res.status + " " + res.statusText);
@@ -300,6 +489,7 @@
       openExternalLinksInNewTab(content);
       var h1 = content.querySelector("h1");
       if (h1) h1.id = "top";
+      loadProgress();
     })
     .catch(function (err) {
       content.innerHTML =

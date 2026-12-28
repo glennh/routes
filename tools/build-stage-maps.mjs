@@ -1138,6 +1138,8 @@ function parseStages(markdown) {
       estTime: cells[5],
       car: cells[6],
       morning: cells[7],
+      // A stage counts as completed once it has a recorded track or a photo album.
+      album: /\[Album\]\(/.test(cells[9] ?? ""),
     });
   }
   if (!stages.length) throw new Error("No stage rows found in itinerary.md");
@@ -1468,6 +1470,7 @@ async function main() {
         end: slice[slice.length - 1].map(round5),
         geometryMiles: Math.round((lengthKm * 0.621371) * 10) / 10,
         gpx: "fife-coastal-path/gpx/" + gpxFile,
+        completed: Boolean(actualFile || stage.album),
         ...(actualFile ? { actual: true } : {}),
       },
       geometry: {
@@ -1499,6 +1502,9 @@ async function main() {
       route: "https://hiking.waymarkedtrails.org/#route?id=10841122",
       actualStages: features
         .filter((f) => f.properties.actual)
+        .map((f) => f.properties.day),
+      completedStages: features
+        .filter((f) => f.properties.completed)
         .map((f) => f.properties.day),
     },
     features,
