@@ -45,6 +45,8 @@ Estimated times use the Day 1 actual pace — 13.6 miles in 5h 43m, or ~2.4 mph 
   <p class="loading">Loading cumulative progress…</p>
 </div>
 
+[Official Fife Coastal Path route map and information ↗](https://fifecoastandcountrysidetrust.co.uk/walks/fife-coastal-path/)
+
 ---
 
 ## 3. Transport reference
