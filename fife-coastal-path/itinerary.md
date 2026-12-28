@@ -18,7 +18,7 @@ Estimated times use the Day 1 actual pace — 13.6 miles in 5h 43m, or ~2.4 mph 
 | Day | Stage | Miles | Cumulative | Est. time | Car parked at | Morning journey to start | Map | Photos |
 |---:|---|---:|---:|---:|---|---|---|---|
 | 1 | Kincardine → Charlestown | 13.6 (10.0 planned) | 13.6 | 5h 43m (actual) | Charlestown harbour | Taxi, or 6 + 8/8A via Dunfermline | [Map](https://glennh.github.io/routes/map.html?day=1) | [Album](https://photos.app.goo.gl/zQwgj2dgdmaJPQN86) |
-| 2 | Charlestown → Ferrytoll Park & Ride | 5.3 | 18.9 | ~1h 47m | Ferrytoll Park & Ride | 6/6A bus from Ferrytoll P&R, or taxi | [Map](https://glennh.github.io/routes/map.html?day=2) | — |
+| 2 | Charlestown → Ferrytoll Park & Ride | 5.3 | 18.9 | ~1h 47m | Ferrytoll Park & Ride | 6/6A bus from Ferrytoll P&R, or taxi | [Map](https://glennh.github.io/routes/map.html?day=2) | [Album](https://photos.app.goo.gl/v6g3pPf9t43juEsQ8) |
 | 3 | Ferrytoll Park & Ride → Burntisland | 9.9 | 28.8 | ~4h 10m | Burntisland Beach | Train to Inverkeithing + 747 bus, or taxi | [Map](https://glennh.github.io/routes/map.html?day=3) | — |
 | 4 | Burntisland → Kirkcaldy | 6.2 | 35.0 | ~2h 36m | Kirkcaldy | Train | [Map](https://glennh.github.io/routes/map.html?day=4) | — |
 | 5 | Kirkcaldy → Leven | 10.3 | 45.3 | ~4h 20m | Leven station | Train | [Map](https://glennh.github.io/routes/map.html?day=5) | — |
