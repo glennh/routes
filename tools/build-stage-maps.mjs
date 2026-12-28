@@ -46,14 +46,10 @@ const WAYPOINTS = {
   "Ferrytoll Park & Ride": [-3.40634, 56.0227],
 };
 
-// Alternate walking route that replaces a stage with a route to an
-// alternative endpoint. Day 2a is the Google Maps walking route from The Inn
-// at Charlestown to Ferrytoll Park & Ride via Rosyth Castle Ruins
-// (captured 28 Dec 2026).
-const ALT_ROUTES = {
-  "Ferrytoll Park & Ride": {
-    from: "Charlestown",
-    points: [
+// Day 2 uses a Google Maps walking route from The Inn at Charlestown to
+// Ferrytoll Park & Ride via Rosyth Castle Ruins (captured 28 Dec 2026).
+const CUSTOM_ROUTES = {
+  "2": [
       [-3.5017253, 56.0364966],
       [-3.5016354, 56.0365663],
       [-3.5015217, 56.0366035],
@@ -930,9 +926,183 @@ const ALT_ROUTES = {
       [-3.4060425, 56.0227726],
       [-3.4062819, 56.0227959],
       [-3.4062835, 56.022796],
+  ],
+};
+
+// Day 3 starts at Ferrytoll Park & Ride, off the signed path. This Google Maps
+// walking link joins the signed path at the Inverkeithing waypoint.
+const ROUTE_PREFIXES = {
+  "3": {
+    join: "Inverkeithing",
+    points: [
+      [-3.4062835, 56.022796],
+      [-3.4062819, 56.0227959],
+      [-3.4060425, 56.0227726],
+      [-3.4059361, 56.022771],
+      [-3.405907, 56.0228096],
+      [-3.4058967, 56.0228159],
+      [-3.4058815, 56.0228205],
+      [-3.4058573, 56.0228235],
+      [-3.4057161, 56.0228258],
+      [-3.4055397, 56.0228394],
+      [-3.4054175, 56.0228463],
+      [-3.4053463, 56.0228432],
+      [-3.4051543, 56.0228613],
+      [-3.4050891, 56.0228754],
+      [-3.4049876, 56.0229215],
+      [-3.404875, 56.0229842],
+      [-3.4048392, 56.0230206],
+      [-3.404792, 56.023075],
+      [-3.4046232, 56.0232699],
+      [-3.4046045, 56.0232965],
+      [-3.4045903, 56.0233174],
+      [-3.4045222, 56.0234179],
+      [-3.4043976, 56.0236455],
+      [-3.4043757, 56.0236773],
+      [-3.4039785, 56.0242538],
+      [-3.4038182, 56.0244865],
+      [-3.4035756, 56.0247989],
+      [-3.4035128, 56.0249211],
+      [-3.4034403, 56.0250618],
+      [-3.403425, 56.0250936],
+      [-3.4032859, 56.0253827],
+      [-3.4032962, 56.0254788],
+      [-3.4032223, 56.0256638],
+      [-3.4031854, 56.025735],
+      [-3.4030856, 56.0259853],
+      [-3.4030051, 56.0260658],
+      [-3.4028748, 56.02639],
+      [-3.4026779, 56.0267542],
+      [-3.402593, 56.0268946],
+      [-3.402578, 56.0269193],
+      [-3.4025699, 56.0269297],
+      [-3.4023359, 56.0272269],
+      [-3.4023107, 56.027259],
+      [-3.4020608, 56.0275763],
+      [-3.401911, 56.0277214],
+      [-3.4015084, 56.0280658],
+      [-3.4013462, 56.0281962],
+      [-3.4011985, 56.0283152],
+      [-3.4011779, 56.0283319],
+      [-3.4010163, 56.0284508],
+      [-3.4009594, 56.0285223],
+      [-3.400882, 56.0285796],
+      [-3.4004402, 56.0288636],
+      [-3.4003304, 56.0289098],
+      [-3.4002053, 56.0289859],
+      [-3.4001422, 56.0290364],
+      [-3.4000825, 56.0290742],
+      [-3.4000536, 56.0291257],
+      [-3.3999575, 56.0291888],
+      [-3.3998672, 56.0292419],
+      [-3.3996096, 56.0294135],
+      [-3.3995679, 56.0294413],
+      [-3.399442, 56.0295212],
+      [-3.3992233, 56.0296601],
+      [-3.3990845, 56.0297483],
+      [-3.3990294, 56.0297953],
+      [-3.3988823, 56.0299208],
+      [-3.3988556, 56.0299451],
+      [-3.3986364, 56.030145],
+      [-3.3985579, 56.0301984],
+      [-3.3984663, 56.0303086],
+      [-3.398342, 56.0302913],
+      [-3.3983382, 56.0302927],
+      [-3.3983374, 56.030293],
+      [-3.3983366, 56.0302933],
+      [-3.3983358, 56.0302936],
+      [-3.398335, 56.0302939],
+      [-3.3983333, 56.0302946],
+      [-3.398331, 56.0302956],
+      [-3.3983277, 56.030297],
+      [-3.3983269, 56.0302973],
+      [-3.3983241, 56.0302988],
+      [-3.3983209, 56.0303006],
+      [-3.3983203, 56.030301],
+      [-3.3983196, 56.0303014],
+      [-3.398319, 56.0303018],
+      [-3.3983183, 56.0303022],
+      [-3.398317, 56.0303031],
+      [-3.3983164, 56.0303035],
+      [-3.3983158, 56.0303039],
+      [-3.3983141, 56.030305],
+      [-3.3983135, 56.0303055],
+      [-3.398313, 56.0303058],
+      [-3.3983116, 56.030307],
+      [-3.398311, 56.0303075],
+      [-3.3983099, 56.0303083],
+      [-3.3983093, 56.0303087],
+      [-3.3983073, 56.0303107],
+      [-3.3983069, 56.0303111],
+      [-3.3983064, 56.0303116],
+      [-3.3983055, 56.0303124],
+      [-3.398305, 56.0303128],
+      [-3.3983034, 56.0303149],
+      [-3.398303, 56.0303154],
+      [-3.3983026, 56.0303159],
+      [-3.3983015, 56.0303172],
+      [-3.3983012, 56.0303177],
+      [-3.3983008, 56.0303182],
+      [-3.3983, 56.0303195],
+      [-3.3982997, 56.03032],
+      [-3.3982994, 56.0303205],
+      [-3.3982991, 56.030321],
+      [-3.3982988, 56.0303215],
+      [-3.3982978, 56.0303232],
+      [-3.3982976, 56.0303238],
+      [-3.3982975, 56.030324],
+      [-3.3982969, 56.0303254],
+      [-3.3982967, 56.0303259],
+      [-3.3982964, 56.0303267],
+      [-3.3982962, 56.0303273],
+      [-3.3982958, 56.0303284],
+      [-3.3982954, 56.0303301],
+      [-3.398295, 56.0303317],
+      [-3.3982948, 56.0303333],
+      [-3.3982946, 56.0303349],
+      [-3.3982946, 56.0303362],
+      [-3.3982946, 56.0303367],
+      [-3.3982946, 56.0303372],
+      [-3.3982946, 56.0303377],
+      [-3.3982946, 56.030339],
+      [-3.3982949, 56.0303408],
+      [-3.398085, 56.0304948],
+      [-3.3980606, 56.0305222],
+      [-3.3977808, 56.0308355],
+      [-3.3977331, 56.0308831],
+      [-3.3975014, 56.0311138],
+      [-3.3974171, 56.0311978],
+      [-3.3973286, 56.031185],
+      [-3.3972325, 56.031177],
+      [-3.3970727, 56.0311806],
+      [-3.3968917, 56.0311871],
+      [-3.3966871, 56.031226],
+      [-3.3964782, 56.0312791],
+      [-3.3963121, 56.0313342],
+      [-3.3961116, 56.0314455],
+      [-3.3959883, 56.0314814],
+      [-3.3959177, 56.0315019],
+      [-3.3957422, 56.0315443],
+      [-3.3956932, 56.0315525],
+      [-3.3955832, 56.031571],
+      [-3.3954467, 56.0315845],
+      [-3.3952858, 56.0315968],
+      [-3.394738, 56.0316231],
     ],
   },
 };
+
+const ROUTE_NOTES = {
+  "2":
+    "Walking route via Rosyth Castle Ruins from The Inn at Charlestown, " +
+    "mapped with Google Maps; the walked line may differ slightly from the " +
+    "mapped mileage.",
+  "3":
+    "Starts with the Google Maps walking link from Ferrytoll Park & Ride to " +
+    "Inverkeithing, then follows the signed path traced from OpenStreetMap " +
+    "(ODbL); the walked line may differ slightly from the planned mileage.",
+};
+
 
 function parseStages(markdown) {
   const stages = [];
@@ -961,7 +1131,6 @@ function parseStages(markdown) {
     stages.push({
       id,
       day,
-      alt: id !== String(day),
       from,
       to,
       miles: Number(mileage[2] ?? mileage[1]),
@@ -973,10 +1142,7 @@ function parseStages(markdown) {
   }
   if (!stages.length) throw new Error("No stage rows found in itinerary.md");
   stages.sort(
-    (a, b) =>
-      a.day - b.day ||
-      Number(a.alt) - Number(b.alt) ||
-      a.id.localeCompare(b.id),
+    (a, b) => a.day - b.day || a.id.localeCompare(b.id),
   );
   return stages;
 }
@@ -1130,19 +1296,16 @@ function buildGpx(feature) {
   const p = feature.properties;
   const id = p.id ?? p.day;
   const name = `Day ${id} · ${p.from} → ${p.to}`;
-  const stageNote = p.alt
-    ? `alternative to stage ${p.day}`
-    : `stage ${id} of 13`;
+  const stageNote = `stage ${id} of 13`;
+  const routeNote = ROUTE_NOTES[id];
   const desc = p.actual
     ? `Fife Coastal Path, ${stageNote}: ${p.from} to ${p.to}, ` +
       `actual walked track (${p.geometryMiles} miles; ${p.miles} planned). ` +
       `Recorded on the walk, so it may include detours from the planned line. ` +
       `Stage map: ${SITE}/map.html?day=${id}`
-    : p.alt
+    : routeNote
       ? `Fife Coastal Path, ${stageNote}: ${p.from} to ${p.to}, ` +
-        `${p.miles} miles. Walking route via Rosyth Castle Ruins from The Inn at ` +
-        `Charlestown, mapped with Google Maps; the walked line may differ ` +
-        `slightly from the mapped mileage. Stage map: ${SITE}/map.html?day=${id}`
+        `${p.miles} miles. ${routeNote} Stage map: ${SITE}/map.html?day=${id}`
       : `Fife Coastal Path, ${stageNote}: ${p.from} to ${p.to}, ` +
         `${p.miles} planned miles. Route traced from the signed path in ` +
         `OpenStreetMap (ODbL); the walked line may differ slightly from the ` +
@@ -1207,16 +1370,7 @@ async function main() {
 
   for (let s = 0; s < stages.length; s++) {
     const stage = stages[s];
-    const altRoute = stage.alt ? ALT_ROUTES[stage.to] : null;
-    if (stage.alt && !altRoute) {
-      throw new Error(`No alternate route for day ${stage.id} to "${stage.to}"`);
-    }
-    if (altRoute && altRoute.from !== stage.from) {
-      throw new Error(
-        `Day ${stage.id} alternate route starts at "${altRoute.from}", not "${stage.from}"`,
-      );
-    }
-    if (!stage.alt && expectedFrom && stage.from !== expectedFrom) {
+    if (expectedFrom && stage.from !== expectedFrom) {
       throw new Error(
         `Day ${stage.id} starts at "${stage.from}" but previous day ended at "${expectedFrom}"`,
       );
@@ -1228,21 +1382,24 @@ async function main() {
     let endOffset = 0;
     let startIndex = null;
     let endIndex = null;
-    const actualFile = stage.alt ? null : actualFiles.get(stage.day);
+    const actualFile = actualFiles.get(stage.day);
+    const customRoute = CUSTOM_ROUTES[stage.id];
+    const prefix = ROUTE_PREFIXES[stage.id];
 
-    if (altRoute) {
-      slice = dedupe(altRoute.points);
+    if (customRoute) {
+      slice = dedupe(customRoute);
       if (slice.length < 2) {
-        throw new Error(`Day ${stage.id}: no points in alternate route`);
+        throw new Error(`Day ${stage.id}: no points in custom route`);
       }
       lengthKm = 0;
       for (let i = 1; i < slice.length; i++) {
         lengthKm += haversineMetres(slice[i - 1], slice[i]) / 1000;
       }
     } else {
-      const startPoint = WAYPOINTS[stage.from];
+      const pathFrom = prefix ? prefix.join : stage.from;
+      const startPoint = WAYPOINTS[pathFrom];
       const endPoint = WAYPOINTS[stage.to];
-      if (!startPoint) throw new Error(`No waypoint for "${stage.from}"`);
+      if (!startPoint) throw new Error(`No waypoint for "${pathFrom}"`);
       if (!endPoint) throw new Error(`No waypoint for "${stage.to}"`);
 
       if (s === 0) {
@@ -1264,17 +1421,29 @@ async function main() {
       slice = dedupe(all.slice(startIndex, endIndex + 1));
       lengthKm = (cumulative[endIndex] - cumulative[startIndex]) / 1000;
 
-      // A recorded walk replaces the planned line for that day.
-      if (actualFile) {
-        const track = dedupe(parseGpxTrack(await readFile(actualFile, "utf8")));
-        if (track.length < 2) {
-          throw new Error(`Day ${stage.id}: no track points in ${actualFile}`);
+      if (prefix) {
+        const link = dedupe(prefix.points);
+        if (link.length < 2) {
+          throw new Error(`Day ${stage.id}: no points in route prefix`);
         }
-        slice = track;
+        slice = dedupe(link.concat(slice));
         lengthKm = 0;
-        for (let i = 1; i < track.length; i++) {
-          lengthKm += haversineMetres(track[i - 1], track[i]) / 1000;
+        for (let i = 1; i < slice.length; i++) {
+          lengthKm += haversineMetres(slice[i - 1], slice[i]) / 1000;
         }
+      }
+    }
+
+    // A recorded walk replaces the planned line for that day.
+    if (actualFile) {
+      const track = dedupe(parseGpxTrack(await readFile(actualFile, "utf8")));
+      if (track.length < 2) {
+        throw new Error(`Day ${stage.id}: no track points in ${actualFile}`);
+      }
+      slice = track;
+      lengthKm = 0;
+      for (let i = 1; i < track.length; i++) {
+        lengthKm += haversineMetres(track[i - 1], track[i]) / 1000;
       }
     }
 
@@ -1299,7 +1468,6 @@ async function main() {
         end: slice[slice.length - 1].map(round5),
         geometryMiles: Math.round((lengthKm * 0.621371) * 10) / 10,
         gpx: "fife-coastal-path/gpx/" + gpxFile,
-        ...(stage.alt ? { alt: true } : {}),
         ...(actualFile ? { actual: true } : {}),
       },
       geometry: {
@@ -1317,10 +1485,8 @@ async function main() {
             `${simplified.length} points, endpoints ` +
             `${startOffset.toFixed(0)}/${endOffset.toFixed(0)} m off`),
     );
-    if (!stage.alt) {
-      boundary = endIndex;
-      expectedFrom = stage.to;
-    }
+    if (endIndex !== null) boundary = endIndex;
+    expectedFrom = stage.to;
   }
 
   const geojson = {
@@ -1328,7 +1494,7 @@ async function main() {
     metadata: {
       name: "Fife Coastal Path — daily stage tracks",
       source:
-        "OpenStreetMap contributors, via Waymarked Trails; Day 2a from Google Maps",
+        "OpenStreetMap contributors, via Waymarked Trails; Day 2 and Day 3 link from Google Maps",
       license: "ODbL 1.0",
       route: "https://hiking.waymarkedtrails.org/#route?id=10841122",
       actualStages: features

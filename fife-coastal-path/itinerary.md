@@ -18,23 +18,22 @@ Estimated times use the Day 1 actual pace — 13.6 miles in 5h 43m, or ~2.4 mph 
 | Day | Stage | Miles | Cumulative | Est. time | Car parked at | Morning journey to start | Map | Photos |
 |---:|---|---:|---:|---:|---|---|---|---|
 | 1 | Kincardine → Charlestown | 13.6 (10.0 planned) | 13.6 | 5h 43m (actual) | Charlestown harbour | Taxi, or 6 + 8/8A via Dunfermline | [Map](https://glennh.github.io/routes/map.html?day=1) | [Album](https://photos.app.goo.gl/zQwgj2dgdmaJPQN86) |
-| 2 | Charlestown → Inverkeithing | 8.8 | 22.4 | ~3h 42m | Inverkeithing station | Train to Rosyth + 6/6A, or taxi | [Map](https://glennh.github.io/routes/map.html?day=2) | — |
-| 2a | Charlestown → Ferrytoll Park & Ride | 5.3 | 18.9 | ~1h 47m | Ferrytoll Park & Ride | 6/6A bus from Ferrytoll P&R, or taxi | [Map](https://glennh.github.io/routes/map.html?day=2a) | — |
-| 3 | Inverkeithing → Burntisland | 9.5 | 31.9 | ~4h 0m | Burntisland Beach | Train | [Map](https://glennh.github.io/routes/map.html?day=3) | — |
-| 4 | Burntisland → Kirkcaldy | 6.2 | 38.1 | ~2h 36m | Kirkcaldy | Train | [Map](https://glennh.github.io/routes/map.html?day=4) | — |
-| 5 | Kirkcaldy → Leven | 10.3 | 48.4 | ~4h 20m | Leven station | Train | [Map](https://glennh.github.io/routes/map.html?day=5) | — |
-| 6 | Leven → Elie | 9.3 | 57.7 | ~3h 55m | Elie Ruby Bay | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=6) | — |
-| 7 | Elie → Crail | 10.3 | 68.0 | ~4h 20m | Crail Nethergate | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=7) | — |
-| 8 | Crail → Kingsbarns | 5.9 | 73.9 | ~2h 29m | Kingsbarns Beach | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=8) | — |
-| 9 | Kingsbarns → St Andrews | 8.1 | 82.0 | ~3h 24m | St Andrews, Bruce Embankment | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=9) | — |
-| 10 | St Andrews → Leuchars | 5.6 | 87.6 | ~2h 21m | Leuchars station | 99 bus | [Map](https://glennh.github.io/routes/map.html?day=10) | — |
-| 11 | Leuchars → Tayport | 9.9 | 97.5 | ~4h 10m | Tayport | 42 bus | [Map](https://glennh.github.io/routes/map.html?day=11) | — |
-| 12 | Tayport → Balmerino | 7.1 | 104.6 | ~2h 59m | Balmerino Abbey | Pre-booked taxi | [Map](https://glennh.github.io/routes/map.html?day=12) | — |
-| 13 | Balmerino → Newburgh | 13.4 | 118.0 | ~5h 38m | Newburgh, Mugdrum Park | Pre-booked taxi | [Map](https://glennh.github.io/routes/map.html?day=13) | — |
+| 2 | Charlestown → Ferrytoll Park & Ride | 5.3 | 18.9 | ~1h 47m | Ferrytoll Park & Ride | 6/6A bus from Ferrytoll P&R, or taxi | [Map](https://glennh.github.io/routes/map.html?day=2) | — |
+| 3 | Ferrytoll Park & Ride → Burntisland | 9.9 | 28.8 | ~4h 10m | Burntisland Beach | Train to Inverkeithing + 747 bus, or taxi | [Map](https://glennh.github.io/routes/map.html?day=3) | — |
+| 4 | Burntisland → Kirkcaldy | 6.2 | 35.0 | ~2h 36m | Kirkcaldy | Train | [Map](https://glennh.github.io/routes/map.html?day=4) | — |
+| 5 | Kirkcaldy → Leven | 10.3 | 45.3 | ~4h 20m | Leven station | Train | [Map](https://glennh.github.io/routes/map.html?day=5) | — |
+| 6 | Leven → Elie | 9.3 | 54.6 | ~3h 55m | Elie Ruby Bay | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=6) | — |
+| 7 | Elie → Crail | 10.3 | 64.9 | ~4h 20m | Crail Nethergate | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=7) | — |
+| 8 | Crail → Kingsbarns | 5.9 | 70.8 | ~2h 29m | Kingsbarns Beach | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=8) | — |
+| 9 | Kingsbarns → St Andrews | 8.1 | 78.9 | ~3h 24m | St Andrews, Bruce Embankment | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=9) | — |
+| 10 | St Andrews → Leuchars | 5.6 | 84.5 | ~2h 21m | Leuchars station | 99 bus | [Map](https://glennh.github.io/routes/map.html?day=10) | — |
+| 11 | Leuchars → Tayport | 9.9 | 94.4 | ~4h 10m | Tayport | 42 bus | [Map](https://glennh.github.io/routes/map.html?day=11) | — |
+| 12 | Tayport → Balmerino | 7.1 | 101.5 | ~2h 59m | Balmerino Abbey | Pre-booked taxi | [Map](https://glennh.github.io/routes/map.html?day=12) | — |
+| 13 | Balmerino → Newburgh | 13.4 | 114.9 | ~5h 38m | Newburgh, Mugdrum Park | Pre-booked taxi | [Map](https://glennh.github.io/routes/map.html?day=13) | — |
 
-> **Map note:** each “Map” link opens an interactive map of **that day only**, traced from the signed route on Waymarked Trails (OpenStreetMap); the Day 2a alternative instead uses the Google Maps walking route from The Inn at Charlestown to Ferrytoll Park & Ride via Rosyth Castle Ruins. The full 190 km route is linked from every stage map, and each stage map has a **Download GPX** button producing a clean route cut at the itinerary boundaries for **OS Maps** or **AllTrails** (in OS Maps: Routes → + → Import GPX). Prefer those rather than the FCCT GPX downloads, which currently contain a malformed waypoint with empty coordinates and are rejected by OS Maps as “invalid GPX”.
+> **Map note:** each “Map” link opens an interactive map of **that day only**, traced from the signed route on Waymarked Trails (OpenStreetMap). Day 2 instead uses the Google Maps walking route from The Inn at Charlestown to Ferrytoll Park & Ride via Rosyth Castle Ruins, and Day 3 starts with the Google Maps walking link from Ferrytoll Park & Ride to Inverkeithing before joining the signed path. The full 190 km route is linked from every stage map, and each stage map has a **Download GPX** button producing a clean route cut at the itinerary boundaries for **OS Maps** or **AllTrails** (in OS Maps: Routes → + → Import GPX). Prefer those rather than the FCCT GPX downloads, which currently contain a malformed waypoint with empty coordinates and are rejected by OS Maps as “invalid GPX”.
 
-**Day 2a** is an alternative to Day 2: park free at Ferrytoll Park & Ride (1,042 spaces, no maximum stay), take the 6/6A bus to Charlestown, and walk the shorter Google Maps walking route from The Inn at Charlestown back to Ferrytoll via Rosyth Castle Ruins instead of following the coastal path to Inverkeithing station. At 5.3 miles it is 3.5 miles shorter than Day 2; its cumulative total assumes replacing Day 2.
+**Day 2** parks free at Ferrytoll Park & Ride (1,042 spaces, no maximum stay), takes the 6/6A bus to Charlestown, and walks the Google Maps walking route from The Inn at Charlestown back to Ferrytoll via Rosyth Castle Ruins. Day 3 starts from Ferrytoll Park & Ride: walk the 0.8-mile link to Inverkeithing, then follow the coastal path to Burntisland (9.9 miles total).
 
 **Day 13's planned distance exceeds the 10-mile target:** at 13.4 miles it is hard to avoid without an awkward split nearby. Day 1's recorded walk measured 13.6 miles against its 10.0-mile plan. Days 8 and 10 are short — deliberately, because they sit either side of the rough Fife Ness and Boarhills ground.
 
@@ -49,7 +48,8 @@ All services below were current in the timetables checked in December 2026. Freq
 | 6 / 6A | Stagecoach | Ferrytoll – Rosyth – Crombie – **Charlestown – Limekilns** – Dunfermline – Saline | ~hourly | Daily | Day 1 and Day 2 linking |
 | 8 / 8A | Stagecoach | Dunfermline – Cairneyhill – Valleyfield – **Culross – Kincardine** – Alloa | ~hourly | Daily | Reaching Kincardine |
 | 88A | Stagecoach | Kincardine – Culross – Charlestown – Limekilns – Rosyth – Inverkeithing | **A few peak trips only** | Mon–Sat | Do not build a day around it |
-| Train | ScotRail | Inverkeithing / Dalgety Bay – Aberdour – Burntisland – Kinghorn – Kirkcaldy | ~2/hour | Daily | Days 2, 3, 4, 5 (Inverkeithing and Dalgety Bay have stations) |
+| Train | ScotRail | Inverkeithing / Dalgety Bay – Aberdour – Burntisland – Kinghorn – Kirkcaldy | ~2/hour | Daily | Days 3, 4, 5 (Inverkeithing and Dalgety Bay have stations) |
+| 747 | Stagecoach | Dunfermline – Halbeath P&R – **Inverkeithing station** – **Ferrytoll P&R** – Edinburgh Airport | ~2/hour (fewer evenings) | Daily | Day 3 link from Inverkeithing station to Ferrytoll P&R |
 | Train | ScotRail | Edinburgh – Kirkcaldy – Leven | ~hourly direct to Leven | Daily | Day 5 |
 | 95 | Stagecoach | Leven – Lundin Links – Lower Largo – Elie – St Monans – Pittenweem – Anstruther – Crail – **Kingsbarns** – St Andrews | ~hourly | Daily | Days 6–9 (the backbone of the East Neuk) |
 | 99 / 99A–99D | Stagecoach | St Andrews – **Leuchars** – Dundee | every ~10 min | Daily | Day 10 |
@@ -66,7 +66,7 @@ All services below were current in the timetables checked in December 2026. Freq
 - **St Andrews has no station** — the 99 from Leuchars is the connection, and RailBus tickets are valid on it.
 - **Newburgh, Balmerino, Tayport, Crail, Elie and Kingsbarns have no station.** Days 12 and 13 are taxi territory by design.
 
-**Taxi budget:** roughly £70–95 for the three unavoidable legs (Charlestown→Kincardine, Balmerino→Tayport, Newburgh→Balmerino). Day 2 finishes at Inverkeithing, where the car is parked, so no taxi is needed at the end; use the train or local bus to reach Charlestown in the morning. Book Days 12 and 13 in advance from Cupar, Auchtermuchty or Perth — there is no rank at either end.
+**Taxi budget:** roughly £70–95 for the three unavoidable legs (Charlestown→Kincardine, Balmerino→Tayport, Newburgh→Balmerino). Day 2 finishes at Ferrytoll Park & Ride, where the car is parked, so no taxi is needed at the end; use the 6/6A bus or a local taxi to reach Charlestown in the morning. Book Days 12 and 13 in advance from Cupar, Auchtermuchty or Perth — there is no rank at either end.
 
 ---
 
@@ -95,7 +95,7 @@ All of these need checking on the day: charges, height barriers, event closures 
 | Place | Suggested parking | Notes |
 |---|---|---|
 | Charlestown | Harbour / village car park | Small; the 6/6A stops at The Green |
-| Inverkeithing | Station car park | Day 2 finish; check charges and weekday demand |
+| Ferrytoll Park & Ride | Free; 1,042 spaces, no maximum stay | Day 2 finish and Day 3 start |
 | Burntisland | Beach car park | Free, but fills on sunny weekends |
 | Kirkcaldy | Station or Esplanade | Station car park is charged |
 | Leven | Leven station car park | 133 spaces, council-run |
@@ -128,7 +128,7 @@ All of these need checking on the day: charges, height barriers, event closures 
 - Walkhighlands, Fife Coastal Path (kilometre chainage and stage breakdown) — walkhighlands.co.uk/fife-stirling/fife-coastal-path.shtml
 - Scotland's Great Trails, Fife Coastal Path (187 km, 1,865 m ascent, transport caveats) — scotlandsgreattrails.com/trail/fife-coastal-path
 - ScotRail, Levenmouth rail link (Leven and Cameron Bridge stations, service pattern) — scotrail.co.uk/about-scotrail/Levenmouth
-- Stagecoach East Scotland timetables: 6/6A, 8/8A, 88A, 95, 99, 42
+- Stagecoach East Scotland timetables: 6/6A, 8/8A, 88A, 95, 99, 42, 747
 - Moffat & Williamson timetables: 35, 77/77A
 - Fife Council supported services list 2026–27 (service numbers and operating days)
 - bustimes.org and Traveline Scotland for stop-level timings
