@@ -248,9 +248,10 @@
     <p class="note">
       The line follows the signed Fife Coastal Path between the two places named
       for this day. Day 2 uses a Google Maps walking route via Rosyth Castle, and
-      Day 3 starts with a walking link from Ferrytoll Park &amp; Ride to
-      Inverkeithing before joining the path. Planned miles are measured between
-      the two places and exclude short detours to parking, shops and stations.
+      Day 3 starts with a walking link from Ferrytoll Park &amp; Ride under the
+      motorway and along the old road to North Queensferry, then follows the
+      coastal loop back via Hope Street. Planned miles are measured between the
+      two places and exclude short detours to parking, shops and stations.
       <strong>Download GPX</strong> gives a clean route for this day for OS Maps,
       AllTrails or a GPS watch (in OS Maps: Routes → + → Import GPX).
     </p>
@@ -383,8 +384,8 @@
     }
 
     if (p.gpx) {
-      // v=5: bypass cached copies of earlier GPX versions.
-      gpxEl.href = p.gpx + "?v=5";
+      // v=6: bypass cached copies of earlier GPX versions.
+      gpxEl.href = p.gpx + "?v=6";
       gpxEl.setAttribute("download", p.gpx.split("/").pop());
       gpxEl.hidden = false;
     }

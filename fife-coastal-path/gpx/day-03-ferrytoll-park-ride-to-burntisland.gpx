@@ -2,27 +2,78 @@
 <gpx version="1.1" creator="glennh/routes" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
   <metadata>
     <name>Day 3 · Ferrytoll Park &amp; Ride → Burntisland</name>
-    <desc>Fife Coastal Path, stage 3 of 13: Ferrytoll Park &amp; Ride to Burntisland, 9.9 miles. Starts with the Google Maps walking link from Ferrytoll Park &amp; Ride to Inverkeithing, then follows the signed path traced from OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=3</desc>
+    <desc>Fife Coastal Path, stage 3 of 13: Ferrytoll Park &amp; Ride to Burntisland, 12.9 miles. Starts with the walking link from Ferrytoll Park &amp; Ride under the motorway and along the old road to North Queensferry (OpenStreetMap), then follows the signed coastal path around North Queensferry and back via Hope Street to Burntisland; the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=3</desc>
   </metadata>
   <rte>
     <name>Day 3 · Ferrytoll Park &amp; Ride → Burntisland</name>
     <type>hiking</type>
     <rtept lat="56.022800" lon="-3.406280" />
-    <rtept lat="56.022860" lon="-3.405150" />
-    <rtept lat="56.023020" lon="-3.404840" />
-    <rtept lat="56.024800" lon="-3.403580" />
-    <rtept lat="56.026920" lon="-3.402580" />
-    <rtept lat="56.027580" lon="-3.402060" />
-    <rtept lat="56.028520" lon="-3.400960" />
-    <rtept lat="56.029750" lon="-3.399080" />
-    <rtept lat="56.030310" lon="-3.398470" />
-    <rtept lat="56.030310" lon="-3.398310" />
-    <rtept lat="56.031200" lon="-3.397420" />
-    <rtept lat="56.031230" lon="-3.396690" />
-    <rtept lat="56.031580" lon="-3.395450" />
+    <rtept lat="56.022780" lon="-3.405450" />
+    <rtept lat="56.022670" lon="-3.405070" />
+    <rtept lat="56.022760" lon="-3.404870" />
+    <rtept lat="56.022160" lon="-3.405360" />
+    <rtept lat="56.021830" lon="-3.405840" />
+    <rtept lat="56.021050" lon="-3.406030" />
+    <rtept lat="56.019190" lon="-3.405040" />
+    <rtept lat="56.017320" lon="-3.403740" />
+    <rtept lat="56.016530" lon="-3.403400" />
+    <rtept lat="56.015480" lon="-3.403210" />
+    <rtept lat="56.011910" lon="-3.403270" />
+    <rtept lat="56.012160" lon="-3.401970" />
+    <rtept lat="56.012090" lon="-3.400960" />
+    <rtept lat="56.011950" lon="-3.400430" />
+    <rtept lat="56.011100" lon="-3.399460" />
+    <rtept lat="56.010230" lon="-3.398960" />
+    <rtept lat="56.009950" lon="-3.398240" />
+    <rtept lat="56.009960" lon="-3.397720" />
+    <rtept lat="56.010140" lon="-3.396700" />
+    <rtept lat="56.010160" lon="-3.395780" />
+    <rtept lat="56.009830" lon="-3.394710" />
+    <rtept lat="56.010160" lon="-3.393700" />
+    <rtept lat="56.010340" lon="-3.392700" />
+    <rtept lat="56.010650" lon="-3.392040" />
+    <rtept lat="56.010550" lon="-3.391190" />
+    <rtept lat="56.010610" lon="-3.390330" />
+    <rtept lat="56.010890" lon="-3.389480" />
+    <rtept lat="56.011290" lon="-3.389020" />
+    <rtept lat="56.011390" lon="-3.388680" />
+    <rtept lat="56.011570" lon="-3.388580" />
+    <rtept lat="56.012020" lon="-3.388740" />
+    <rtept lat="56.013560" lon="-3.388750" />
+    <rtept lat="56.014170" lon="-3.388850" />
+    <rtept lat="56.014540" lon="-3.389270" />
+    <rtept lat="56.015110" lon="-3.390920" />
+    <rtept lat="56.016920" lon="-3.390880" />
+    <rtept lat="56.017980" lon="-3.389450" />
+    <rtept lat="56.019170" lon="-3.388410" />
+    <rtept lat="56.019430" lon="-3.388500" />
+    <rtept lat="56.022440" lon="-3.388150" />
+    <rtept lat="56.022680" lon="-3.388290" />
+    <rtept lat="56.022880" lon="-3.388750" />
+    <rtept lat="56.023000" lon="-3.392600" />
+    <rtept lat="56.022910" lon="-3.392620" />
+    <rtept lat="56.022910" lon="-3.393770" />
+    <rtept lat="56.022800" lon="-3.393940" />
+    <rtept lat="56.022580" lon="-3.395770" />
+    <rtept lat="56.022450" lon="-3.395990" />
+    <rtept lat="56.022120" lon="-3.396080" />
+    <rtept lat="56.022140" lon="-3.397360" />
+    <rtept lat="56.022290" lon="-3.399010" />
+    <rtept lat="56.022920" lon="-3.402020" />
+    <rtept lat="56.023060" lon="-3.403630" />
+    <rtept lat="56.023680" lon="-3.404300" />
+    <rtept lat="56.024900" lon="-3.403450" />
+    <rtept lat="56.026570" lon="-3.402710" />
+    <rtept lat="56.027660" lon="-3.401900" />
+    <rtept lat="56.028460" lon="-3.400930" />
+    <rtept lat="56.029620" lon="-3.399160" />
+    <rtept lat="56.030880" lon="-3.397800" />
+    <rtept lat="56.030790" lon="-3.397540" />
+    <rtept lat="56.031460" lon="-3.396150" />
     <rtept lat="56.031630" lon="-3.394300" />
     <rtept lat="56.030900" lon="-3.394380" />
     <rtept lat="56.030310" lon="-3.394670" />
+    <rtept lat="56.029910" lon="-3.394280" />
     <rtept lat="56.029480" lon="-3.393790" />
     <rtept lat="56.029180" lon="-3.393100" />
     <rtept lat="56.028750" lon="-3.390980" />
@@ -66,6 +117,7 @@
     <rtept lat="56.026800" lon="-3.358410" />
     <rtept lat="56.027040" lon="-3.356860" />
     <rtept lat="56.027050" lon="-3.355920" />
+    <rtept lat="56.027220" lon="-3.354750" />
     <rtept lat="56.027310" lon="-3.354340" />
     <rtept lat="56.027690" lon="-3.353860" />
     <rtept lat="56.028040" lon="-3.352470" />
