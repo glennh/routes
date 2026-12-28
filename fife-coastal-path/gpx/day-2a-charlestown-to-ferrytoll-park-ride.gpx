@@ -2,7 +2,7 @@
 <gpx version="1.1" creator="glennh/routes" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
   <metadata>
     <name>Day 2a · Charlestown → Ferrytoll Park &amp; Ride</name>
-    <desc>Fife Coastal Path, alternative to stage 2: Charlestown to Ferrytoll Park &amp; Ride, 4.8 miles. Walking route via Hilton Rd from The Inn at Charlestown, mapped with Google Maps; the walked line may differ slightly from the mapped mileage. Stage map: https://glennh.github.io/routes/map.html?day=2a</desc>
+    <desc>Fife Coastal Path, alternative to stage 2: Charlestown to Ferrytoll Park &amp; Ride, 5.3 miles. Walking route via Rosyth Castle Ruins from The Inn at Charlestown, mapped with Google Maps; the walked line may differ slightly from the mapped mileage. Stage map: https://glennh.github.io/routes/map.html?day=2a</desc>
   </metadata>
   <rte>
     <name>Day 2a · Charlestown → Ferrytoll Park &amp; Ride</name>
@@ -56,14 +56,39 @@
     <rtept lat="56.029510" lon="-3.438610" />
     <rtept lat="56.028590" lon="-3.434760" />
     <rtept lat="56.028290" lon="-3.434310" />
-    <rtept lat="56.028190" lon="-3.432630" />
-    <rtept lat="56.027870" lon="-3.431970" />
-    <rtept lat="56.027270" lon="-3.429520" />
-    <rtept lat="56.024990" lon="-3.421630" />
-    <rtept lat="56.024310" lon="-3.420330" />
-    <rtept lat="56.023580" lon="-3.417530" />
-    <rtept lat="56.023310" lon="-3.416870" />
-    <rtept lat="56.021940" lon="-3.414500" />
+    <rtept lat="56.028210" lon="-3.432910" />
+    <rtept lat="56.028030" lon="-3.432790" />
+    <rtept lat="56.027420" lon="-3.433300" />
+    <rtept lat="56.026720" lon="-3.430670" />
+    <rtept lat="56.026380" lon="-3.429960" />
+    <rtept lat="56.026110" lon="-3.430410" />
+    <rtept lat="56.025220" lon="-3.430810" />
+    <rtept lat="56.024500" lon="-3.429560" />
+    <rtept lat="56.024330" lon="-3.429440" />
+    <rtept lat="56.024120" lon="-3.429640" />
+    <rtept lat="56.024320" lon="-3.430100" />
+    <rtept lat="56.024500" lon="-3.431310" />
+    <rtept lat="56.024140" lon="-3.431580" />
+    <rtept lat="56.024060" lon="-3.431800" />
+    <rtept lat="56.023950" lon="-3.431680" />
+    <rtept lat="56.023760" lon="-3.431810" />
+    <rtept lat="56.023940" lon="-3.431690" />
+    <rtept lat="56.024020" lon="-3.431430" />
+    <rtept lat="56.023850" lon="-3.429870" />
+    <rtept lat="56.022080" lon="-3.425550" />
+    <rtept lat="56.021670" lon="-3.424950" />
+    <rtept lat="56.021640" lon="-3.424600" />
+    <rtept lat="56.021430" lon="-3.424630" />
+    <rtept lat="56.021120" lon="-3.423840" />
+    <rtept lat="56.021070" lon="-3.422840" />
+    <rtept lat="56.021500" lon="-3.420890" />
+    <rtept lat="56.021580" lon="-3.419790" />
+    <rtept lat="56.021460" lon="-3.419120" />
+    <rtept lat="56.021140" lon="-3.418440" />
+    <rtept lat="56.021140" lon="-3.418050" />
+    <rtept lat="56.020910" lon="-3.417950" />
+    <rtept lat="56.020820" lon="-3.417490" />
+    <rtept lat="56.020850" lon="-3.414890" />
     <rtept lat="56.021110" lon="-3.413320" />
     <rtept lat="56.021450" lon="-3.409520" />
     <rtept lat="56.021630" lon="-3.408980" />
@@ -72,7 +97,7 @@
     <rtept lat="56.022030" lon="-3.407080" />
     <rtept lat="56.022140" lon="-3.406860" />
     <rtept lat="56.022030" lon="-3.406640" />
-    <rtept lat="56.022070" lon="-3.406190" />
+    <rtept lat="56.022060" lon="-3.406200" />
     <rtept lat="56.022240" lon="-3.405780" />
     <rtept lat="56.022560" lon="-3.406130" />
     <rtept lat="56.022770" lon="-3.406040" />

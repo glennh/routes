@@ -381,8 +381,8 @@
     }
 
     if (p.gpx) {
-      // v=3: bypass cached copies of earlier GPX versions.
-      gpxEl.href = p.gpx + "?v=3";
+      // v=4: bypass cached copies of earlier GPX versions.
+      gpxEl.href = p.gpx + "?v=4";
       gpxEl.setAttribute("download", p.gpx.split("/").pop());
       gpxEl.hidden = false;
     }
