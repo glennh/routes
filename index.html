@@ -379,6 +379,7 @@
     });
     var doneMiles = completed.reduce(function (sum, f) { return sum + milesOf(f); }, 0);
     var totalMiles = features.reduce(function (sum, f) { return sum + milesOf(f); }, 0);
+    var todoMiles = Math.max(0, totalMiles - doneMiles);
     var percent = totalMiles ? Math.round((doneMiles / totalMiles) * 100) : 0;
 
     mount.innerHTML =
@@ -388,8 +389,8 @@
       '</p>' +
       '<div id="progress-map" role="region" aria-label="Map showing completed and remaining stages of the Fife Coastal Path"></div>' +
       '<p class="progress-legend">' +
-        '<span><i class="progress-key"></i> Completed: ' + daysLabel(completed.map(function (f) { return f.properties.day; })) + '</span>' +
-        '<span><i class="progress-key todo"></i> Still to do: ' + daysLabel(remaining.map(function (f) { return f.properties.day; })) + '</span>' +
+        '<span><i class="progress-key"></i> Completed: ' + daysLabel(completed.map(function (f) { return f.properties.day; })) + ' (' + doneMiles.toFixed(1) + ' miles)</span>' +
+        '<span><i class="progress-key todo"></i> Still to do: ' + daysLabel(remaining.map(function (f) { return f.properties.day; })) + ' (' + todoMiles.toFixed(1) + ' miles)</span>' +
       '</p>';
 
     var styles = getComputedStyle(document.documentElement);
