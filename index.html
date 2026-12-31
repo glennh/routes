@@ -20,6 +20,7 @@
     --code-bg: #f3f1ea;
     --stripe: rgba(128, 128, 128, .06);
     --progress-done: #047857;
+    --progress-done-light: #34d399;
     --progress-todo: #9333ea;
   }
   @media (prefers-color-scheme: dark) {
@@ -205,10 +206,13 @@
   .progress-key {
     display: inline-block;
     width: 1.6rem;
-    border-top: 5px solid var(--progress-done);
+    height: 5px;
+    background: linear-gradient(to right, var(--progress-done) 0 50%, var(--progress-done-light) 50% 100%);
     border-radius: 2px;
   }
   .progress-key.todo {
+    height: 0;
+    background: none;
     border-top: 4px dashed var(--progress-todo);
   }
   @media (max-width: 640px) {
@@ -396,6 +400,7 @@
 
     var styles = getComputedStyle(document.documentElement);
     var doneColor = (styles.getPropertyValue("--progress-done") || "").trim() || "#047857";
+    var doneColorLight = (styles.getPropertyValue("--progress-done-light") || "").trim() || "#34d399";
     var todoColor = (styles.getPropertyValue("--progress-todo") || "").trim() || "#9333ea";
     var map = L.map("progress-map", {
       zoomControl: true,
@@ -427,7 +432,9 @@
       var isDone = completed.indexOf(feature) !== -1;
       var miles = milesOf(feature);
       var line = L.polyline(coords, {
-        color: isDone ? doneColor : todoColor,
+        color: isDone
+          ? (Number(p.day) % 2 === 0 ? doneColorLight : doneColor)
+          : todoColor,
         weight: isDone ? 6 : 4.5,
         opacity: 1,
         dashArray: isDone ? null : "9 6",

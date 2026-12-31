@@ -2,7 +2,7 @@
 <gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:os="https://ordnancesurvey.co.uk/public/schema/route/0.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.1" creator="OS Maps - Web" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
   <metadata>
     <name>Day 3 · Ferrytoll Park &amp; Ride → Aberdour</name>
-    <desc>Fife Coastal Path, stage 3 of 13: Ferrytoll Park &amp; Ride to Aberdour. Combined from OS Maps route legs FifeCoastalPath3a and FifeCoastalPath3b; each leg remains a separate track segment.</desc>
+    <desc>Fife Coastal Path, stage 3 of 13: recorded walk from Ferrytoll Park &amp; Ride to Aberdour. Combined from OS Maps route legs FifeCoastalPath3a and FifeCoastalPath3b; each leg remains a separate track segment.</desc>
     <extensions>
       <os:activity>ON_FOOT_WALKING</os:activity>
       <os:distance>17205.4782397</os:distance>
