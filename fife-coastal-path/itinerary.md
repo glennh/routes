@@ -19,7 +19,7 @@ Estimated times use the Day 1 actual pace — 13.6 miles in 5h 43m, or ~2.4 mph 
 |---:|---|---:|---:|---:|---|---|---|---|
 | 1 | Kincardine → Charlestown | 13.6 (10.0 planned) | 13.6 | 5h 43m (actual) | Charlestown harbour | Taxi, or 6 + 8/8A via Dunfermline | [Map](https://glennh.github.io/routes/map.html?day=1) | [Album](https://photos.app.goo.gl/zQwgj2dgdmaJPQN86) |
 | 2 | Charlestown → Ferrytoll Park & Ride | 5.3 | 18.9 | ~1h 47m | Ferrytoll Park & Ride | 6/6A bus from Ferrytoll P&R, or taxi | [Map](https://glennh.github.io/routes/map.html?day=2) | [Album](https://photos.app.goo.gl/v6g3pPf9t43juEsQ8) |
-| 3 | Ferrytoll Park & Ride → Aberdour | 10.7 | 29.6 | ~4h 28m | Aberdour | Train to Inverkeithing + 747 bus, or taxi | [Map](https://glennh.github.io/routes/map.html?day=3) | [Album](https://photos.app.goo.gl/kHpcWhgmkHEWBb179) |
+| 3 | Ferrytoll Park & Ride → Aberdour | 10.7 | 29.6 | ~4h 28m | Aberdour train station | Train to Inverkeithing + 747 bus, or taxi | [Map](https://glennh.github.io/routes/map.html?day=3) | [Album](https://photos.app.goo.gl/kHpcWhgmkHEWBb179) |
 | 4 | Aberdour → Kirkcaldy | 10.2 | 39.8 | ~4h 15m | Kirkcaldy | Train | [Map](https://glennh.github.io/routes/map.html?day=4) | — |
 | 5 | Kirkcaldy → Leven | 10.3 | 50.1 | ~4h 20m | Leven station | Train | [Map](https://glennh.github.io/routes/map.html?day=5) | — |
 | 6 | Leven → Elie | 9.3 | 59.4 | ~3h 55m | Elie Ruby Bay | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=6) | — |
@@ -106,7 +106,7 @@ All of these need checking on the day: charges, height barriers, event closures 
 |---|---|---|
 | Charlestown | Harbour / village car park | Small; the 6/6A stops at The Green |
 | Ferrytoll Park & Ride | Free; 1,042 spaces, no maximum stay | Day 2 finish and Day 3 start |
-| Aberdour | Local parking | Check restrictions and overnight rules |
+| Aberdour train station | Station parking | Check restrictions and overnight rules |
 | Burntisland | Beach car park | Free, but fills on sunny weekends; on the Day 4 route |
 | Kirkcaldy | Station or Esplanade | Station car park is charged |
 | Leven | Leven station car park | 133 spaces, council-run |
