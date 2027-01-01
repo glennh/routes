@@ -1021,9 +1021,7 @@ function parseStages(markdown) {
     if (!stageCell.includes("→")) continue;
     const [from, to] = stageCell.split("→").map((s) => s.trim());
     const linksCell = cells[3] ?? "";
-    const mileage = /^(\d+(?:\.\d+)?)(?:\s+\((\d+(?:\.\d+)?) planned\))?$/.exec(
-      cells[4],
-    );
+    const mileage = /^(\d+(?:\.\d+)?)$/.exec(cells[4]);
     if (!mileage) {
       throw new Error(`Invalid mileage for day ${id}: "${cells[4]}"`);
     }
@@ -1036,7 +1034,7 @@ function parseStages(markdown) {
       day,
       from,
       to,
-      miles: Number(mileage[2] ?? mileage[1]),
+      miles: Number(mileage[1]),
       cumulative,
       estTime: cells[6],
       car: cells[7],
@@ -1205,7 +1203,7 @@ function buildGpx(feature) {
   const routeNote = ROUTE_NOTES[id];
   const desc = p.actual
     ? `Fife Coastal Path, ${stageNote}: ${p.from} to ${p.to}, ` +
-      `actual walked track (${p.geometryMiles} miles; ${p.miles} planned). ` +
+      `actual walked track (${p.geometryMiles} miles). ` +
       `Recorded on the walk, so it may include detours from the planned line. ` +
       `Stage map: ${SITE}/map.html?day=${id}`
     : routeNote
