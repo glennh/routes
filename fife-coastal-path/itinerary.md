@@ -18,7 +18,7 @@ Estimated times use the Day 1 actual pace — 13.6 miles in 5h 43m, or ~2.4 mph 
 | Day | Stage | Links | Miles | Cumulative | Est. time | Car parked at | Travel |
 |---:|---|---|---:|---:|---:|---|---|
 | 1 | Kincardine → Charlestown | [Map](https://glennh.github.io/routes/map.html?day=1)<br>[Album](https://photos.app.goo.gl/zQwgj2dgdmaJPQN86) | 13.6 | 13.6 | 5h 43m | Charlestown harbour | Car to Charlestown, taxi to Kincardine |
-| 2 | Charlestown → Ferrytoll Park & Ride | [Map](https://glennh.github.io/routes/map.html?day=2)<br>[Album](https://photos.app.goo.gl/v6g3pPf9t43juEsQ8) | 5.3 | 18.9 | ~1h 47m | Ferrytoll Park & Ride | Car at each end |
+| 2 | Charlestown → Ferrytoll Park & Ride | [Map](https://glennh.github.io/routes/map.html?day=2)<br>[Album](https://photos.app.goo.gl/v6g3pPf9t43juEsQ8) | 5.3 | 18.9 | 1h 47m | Ferrytoll Park & Ride | Car at each end |
 | 3 | Ferrytoll Park & Ride → Aberdour | [Map](https://glennh.github.io/routes/map.html?day=3)<br>[Album](https://photos.app.goo.gl/kHpcWhgmkHEWBb179) | 10.8 | 29.7 | 3h 11m | Aberdour train station | Car at each end |
 | 4 | Aberdour → Kinghorn | [Map](https://glennh.github.io/routes/map.html?day=4)<br>[Album](https://photos.app.goo.gl/NMZH2gDCaWY5iYo89) | 6.0 | 35.7 | 1h 57m | Kinghorn | Car at each end |
 | 5 | Kinghorn → Leven | [Map](https://glennh.github.io/routes/map.html?day=5) | 14.5 | 50.2 | ~6h 3m | Leven station | Train |
