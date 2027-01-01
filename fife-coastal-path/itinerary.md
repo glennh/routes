@@ -15,21 +15,21 @@ Planned distances are path distances between the named points, derived from FCCT
 
 Estimated times use the Day 1 actual pace — 13.6 miles in 5h 43m, or ~2.4 mph (~25 min/mile) — rounded to the nearest minute. These are walking times only: add time for transport, stops, and the tidal and hazard notes below.
 
-| Day | Stage | Miles | Cumulative | Est. time | Car parked at | Morning journey to start |
-|---:|---|---:|---:|---:|---|---|
-| 1 | Kincardine → Charlestown<br>[Map](https://glennh.github.io/routes/map.html?day=1)<br>[Album](https://photos.app.goo.gl/zQwgj2dgdmaJPQN86) | 13.6 (10.0 planned) | 13.6 | 5h 43m (actual) | Charlestown harbour | Taxi, or 6 + 8/8A via Dunfermline |
-| 2 | Charlestown → Ferrytoll Park & Ride<br>[Map](https://glennh.github.io/routes/map.html?day=2)<br>[Album](https://photos.app.goo.gl/v6g3pPf9t43juEsQ8) | 5.3 | 18.9 | ~1h 47m | Ferrytoll Park & Ride | 6/6A bus from Ferrytoll P&R, or taxi |
-| 3 | Ferrytoll Park & Ride → Aberdour<br>[Map](https://glennh.github.io/routes/map.html?day=3)<br>[Album](https://photos.app.goo.gl/kHpcWhgmkHEWBb179) | 10.8 (10.7 planned) | 29.7 | 3h 11m (actual) | Aberdour train station | Train to Inverkeithing + 747 bus, or taxi |
-| 4 | Aberdour → Kinghorn<br>[Map](https://glennh.github.io/routes/map.html?day=4)<br>[Album](https://photos.app.goo.gl/NMZH2gDCaWY5iYo89) | 6.0 (6.2 planned) | 35.7 | 1h 57m (actual) | Kinghorn | Train |
-| 5 | Kinghorn → Leven<br>[Map](https://glennh.github.io/routes/map.html?day=5) | 14.5 | 50.2 | ~6h 3m | Leven station | Train |
-| 6 | Leven → Elie<br>[Map](https://glennh.github.io/routes/map.html?day=6) | 9.3 | 59.5 | ~3h 55m | Elie Ruby Bay | 95 bus |
-| 7 | Elie → Crail<br>[Map](https://glennh.github.io/routes/map.html?day=7) | 10.3 | 69.8 | ~4h 20m | Crail Nethergate | 95 bus |
-| 8 | Crail → Kingsbarns<br>[Map](https://glennh.github.io/routes/map.html?day=8) | 5.9 | 75.7 | ~2h 29m | Kingsbarns Beach | 95 bus |
-| 9 | Kingsbarns → St Andrews<br>[Map](https://glennh.github.io/routes/map.html?day=9) | 8.1 | 83.8 | ~3h 24m | St Andrews, Bruce Embankment | 95 bus |
-| 10 | St Andrews → Leuchars<br>[Map](https://glennh.github.io/routes/map.html?day=10) | 5.6 | 89.4 | ~2h 21m | Leuchars station | 99 bus |
-| 11 | Leuchars → Tayport<br>[Map](https://glennh.github.io/routes/map.html?day=11) | 9.9 | 99.3 | ~4h 10m | Tayport | 42 bus |
-| 12 | Tayport → Balmerino<br>[Map](https://glennh.github.io/routes/map.html?day=12) | 7.1 | 106.4 | ~2h 59m | Balmerino Abbey | Pre-booked taxi |
-| 13 | Balmerino → Newburgh<br>[Map](https://glennh.github.io/routes/map.html?day=13) | 13.4 | 119.8 | ~5h 38m | Newburgh, Mugdrum Park | Pre-booked taxi |
+| Day | Stage | Links | Miles | Cumulative | Est. time | Car parked at | Morning journey to start |
+|---:|---|---|---:|---:|---:|---|---|
+| 1 | Kincardine → Charlestown | [Map](https://glennh.github.io/routes/map.html?day=1)<br>[Album](https://photos.app.goo.gl/zQwgj2dgdmaJPQN86) | 13.6 (10.0 planned) | 13.6 | 5h 43m (actual) | Charlestown harbour | Taxi, or 6 + 8/8A via Dunfermline |
+| 2 | Charlestown → Ferrytoll Park & Ride | [Map](https://glennh.github.io/routes/map.html?day=2)<br>[Album](https://photos.app.goo.gl/v6g3pPf9t43juEsQ8) | 5.3 | 18.9 | ~1h 47m | Ferrytoll Park & Ride | 6/6A bus from Ferrytoll P&R, or taxi |
+| 3 | Ferrytoll Park & Ride → Aberdour | [Map](https://glennh.github.io/routes/map.html?day=3)<br>[Album](https://photos.app.goo.gl/kHpcWhgmkHEWBb179) | 10.8 (10.7 planned) | 29.7 | 3h 11m (actual) | Aberdour train station | Train to Inverkeithing + 747 bus, or taxi |
+| 4 | Aberdour → Kinghorn | [Map](https://glennh.github.io/routes/map.html?day=4)<br>[Album](https://photos.app.goo.gl/NMZH2gDCaWY5iYo89) | 6.0 (6.2 planned) | 35.7 | 1h 57m (actual) | Kinghorn | Train |
+| 5 | Kinghorn → Leven | [Map](https://glennh.github.io/routes/map.html?day=5) | 14.5 | 50.2 | ~6h 3m | Leven station | Train |
+| 6 | Leven → Elie | [Map](https://glennh.github.io/routes/map.html?day=6) | 9.3 | 59.5 | ~3h 55m | Elie Ruby Bay | 95 bus |
+| 7 | Elie → Crail | [Map](https://glennh.github.io/routes/map.html?day=7) | 10.3 | 69.8 | ~4h 20m | Crail Nethergate | 95 bus |
+| 8 | Crail → Kingsbarns | [Map](https://glennh.github.io/routes/map.html?day=8) | 5.9 | 75.7 | ~2h 29m | Kingsbarns Beach | 95 bus |
+| 9 | Kingsbarns → St Andrews | [Map](https://glennh.github.io/routes/map.html?day=9) | 8.1 | 83.8 | ~3h 24m | St Andrews, Bruce Embankment | 95 bus |
+| 10 | St Andrews → Leuchars | [Map](https://glennh.github.io/routes/map.html?day=10) | 5.6 | 89.4 | ~2h 21m | Leuchars station | 99 bus |
+| 11 | Leuchars → Tayport | [Map](https://glennh.github.io/routes/map.html?day=11) | 9.9 | 99.3 | ~4h 10m | Tayport | 42 bus |
+| 12 | Tayport → Balmerino | [Map](https://glennh.github.io/routes/map.html?day=12) | 7.1 | 106.4 | ~2h 59m | Balmerino Abbey | Pre-booked taxi |
+| 13 | Balmerino → Newburgh | [Map](https://glennh.github.io/routes/map.html?day=13) | 13.4 | 119.8 | ~5h 38m | Newburgh, Mugdrum Park | Pre-booked taxi |
 
 > **Map note:** each “Map” link opens an interactive map of **that day only**. Day 2 uses the Google Maps walking route from The Inn at Charlestown to Ferrytoll Park & Ride via Rosyth Castle Ruins. Day 3 uses the combined OS Maps GPX from Ferrytoll Park & Ride to Aberdour; Day 4 records the walk from Aberdour via Burntisland to Kinghorn, and Day 5 continues from Kinghorn to Leven. The full route is linked from every stage map, and each stage map has a **Download GPX** button producing a clean route cut at the itinerary boundaries for **OS Maps** or **AllTrails** (in OS Maps: Routes → + → Import GPX). Prefer those rather than the FCCT GPX downloads, which currently contain a malformed waypoint with empty coordinates and are rejected by OS Maps as “invalid GPX”.
 

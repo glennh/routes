@@ -1011,28 +1011,25 @@ function parseStages(markdown) {
     const idMatch = /^\|\s*(\d+[a-z]?)\s*\|/.exec(line);
     if (!idMatch) continue;
     const cells = line.split("|").map((c) => c.trim());
-    // ["", id, stage and links, miles, cumulative, est. time, car, morning, ""]
+    // ["", id, stage, links, miles, cumulative, est. time, car, morning, ""]
     const id = idMatch[1];
     const day = Number(id.match(/^\d+/)[0]);
     if (!Number.isInteger(day) || day < 1) continue;
     // Other tables in the document also start rows with numbers; only the
     // walking-stage table has an arrow in the Stage column.
     const stageCell = cells[2] ?? "";
-    const stageName = stageCell
-      .replace(/<br\s*\/?>/gi, " ")
-      .replace(/\[(?:Map|Album)\]\([^)]+\)/g, "")
-      .trim();
-    if (!stageName.includes("→")) continue;
-    const [from, to] = stageName.split("→").map((s) => s.trim());
+    if (!stageCell.includes("→")) continue;
+    const [from, to] = stageCell.split("→").map((s) => s.trim());
+    const linksCell = cells[3] ?? "";
     const mileage = /^(\d+(?:\.\d+)?)(?:\s+\((\d+(?:\.\d+)?) planned\))?$/.exec(
-      cells[3],
+      cells[4],
     );
     if (!mileage) {
-      throw new Error(`Invalid mileage for day ${id}: "${cells[3]}"`);
+      throw new Error(`Invalid mileage for day ${id}: "${cells[4]}"`);
     }
-    const cumulative = Number(cells[4]);
+    const cumulative = Number(cells[5]);
     if (!Number.isFinite(cumulative)) {
-      throw new Error(`Invalid cumulative mileage for day ${id}: "${cells[4]}"`);
+      throw new Error(`Invalid cumulative mileage for day ${id}: "${cells[5]}"`);
     }
     stages.push({
       id,
@@ -1041,11 +1038,11 @@ function parseStages(markdown) {
       to,
       miles: Number(mileage[2] ?? mileage[1]),
       cumulative,
-      estTime: cells[5],
-      car: cells[6],
-      morning: cells[7],
+      estTime: cells[6],
+      car: cells[7],
+      morning: cells[8],
       // A stage counts as completed once it has a recorded track or a photo album.
-      album: /\[Album\]\(/.test(stageCell),
+      album: /\[Album\]\(/.test(linksCell),
     });
   }
   if (!stages.length) throw new Error("No stage rows found in itinerary.md");
