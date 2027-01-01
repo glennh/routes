@@ -20,8 +20,8 @@ Estimated times use the Day 1 actual pace — 13.6 miles in 5h 43m, or ~2.4 mph 
 | 1 | Kincardine → Charlestown | 13.6 (10.0 planned) | 13.6 | 5h 43m (actual) | Charlestown harbour | Taxi, or 6 + 8/8A via Dunfermline | [Map](https://glennh.github.io/routes/map.html?day=1) | [Album](https://photos.app.goo.gl/zQwgj2dgdmaJPQN86) |
 | 2 | Charlestown → Ferrytoll Park & Ride | 5.3 | 18.9 | ~1h 47m | Ferrytoll Park & Ride | 6/6A bus from Ferrytoll P&R, or taxi | [Map](https://glennh.github.io/routes/map.html?day=2) | [Album](https://photos.app.goo.gl/v6g3pPf9t43juEsQ8) |
 | 3 | Ferrytoll Park & Ride → Aberdour | 10.8 (10.7 planned) | 29.7 | 3h 11m (actual) | Aberdour train station | Train to Inverkeithing + 747 bus, or taxi | [Map](https://glennh.github.io/routes/map.html?day=3) | [Album](https://photos.app.goo.gl/kHpcWhgmkHEWBb179) |
-| 4 | Aberdour → Kirkcaldy | 10.2 | 39.9 | ~4h 15m | Kirkcaldy | Train | [Map](https://glennh.github.io/routes/map.html?day=4) | — |
-| 5 | Kirkcaldy → Leven | 10.3 | 50.2 | ~4h 20m | Leven station | Train | [Map](https://glennh.github.io/routes/map.html?day=5) | — |
+| 4 | Aberdour → Kinghorn | 6.0 (6.2 planned) | 35.7 | 1h 57m (actual) | Kinghorn | Train | [Map](https://glennh.github.io/routes/map.html?day=4) | [Album](https://photos.app.goo.gl/NMZH2gDCaWY5iYo89) |
+| 5 | Kinghorn → Leven | 14.5 | 50.2 | ~6h 3m | Leven station | Train | [Map](https://glennh.github.io/routes/map.html?day=5) | — |
 | 6 | Leven → Elie | 9.3 | 59.5 | ~3h 55m | Elie Ruby Bay | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=6) | — |
 | 7 | Elie → Crail | 10.3 | 69.8 | ~4h 20m | Crail Nethergate | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=7) | — |
 | 8 | Crail → Kingsbarns | 5.9 | 75.7 | ~2h 29m | Kingsbarns Beach | 95 bus | [Map](https://glennh.github.io/routes/map.html?day=8) | — |
@@ -31,9 +31,9 @@ Estimated times use the Day 1 actual pace — 13.6 miles in 5h 43m, or ~2.4 mph 
 | 12 | Tayport → Balmerino | 7.1 | 106.4 | ~2h 59m | Balmerino Abbey | Pre-booked taxi | [Map](https://glennh.github.io/routes/map.html?day=12) | — |
 | 13 | Balmerino → Newburgh | 13.4 | 119.8 | ~5h 38m | Newburgh, Mugdrum Park | Pre-booked taxi | [Map](https://glennh.github.io/routes/map.html?day=13) | — |
 
-> **Map note:** each “Map” link opens an interactive map of **that day only**. Day 2 uses the Google Maps walking route from The Inn at Charlestown to Ferrytoll Park & Ride via Rosyth Castle Ruins. Day 3 uses the combined OS Maps GPX from Ferrytoll Park & Ride to Aberdour; Day 4 starts at Aberdour and continues via Burntisland to Kirkcaldy. The full route is linked from every stage map, and each stage map has a **Download GPX** button producing a clean route cut at the itinerary boundaries for **OS Maps** or **AllTrails** (in OS Maps: Routes → + → Import GPX). Prefer those rather than the FCCT GPX downloads, which currently contain a malformed waypoint with empty coordinates and are rejected by OS Maps as “invalid GPX”.
+> **Map note:** each “Map” link opens an interactive map of **that day only**. Day 2 uses the Google Maps walking route from The Inn at Charlestown to Ferrytoll Park & Ride via Rosyth Castle Ruins. Day 3 uses the combined OS Maps GPX from Ferrytoll Park & Ride to Aberdour; Day 4 records the walk from Aberdour via Burntisland to Kinghorn, and Day 5 continues from Kinghorn to Leven. The full route is linked from every stage map, and each stage map has a **Download GPX** button producing a clean route cut at the itinerary boundaries for **OS Maps** or **AllTrails** (in OS Maps: Routes → + → Import GPX). Prefer those rather than the FCCT GPX downloads, which currently contain a malformed waypoint with empty coordinates and are rejected by OS Maps as “invalid GPX”.
 
-**Day 2** parks free at Ferrytoll Park & Ride (1,042 spaces, no maximum stay), takes the 6/6A bus to Charlestown, and walks the Google Maps walking route from The Inn at Charlestown back to Ferrytoll via Rosyth Castle Ruins. Day 3's combined GPX records 10.8 miles walked in 3h 11m, from Ferrytoll Park & Ride to Aberdour. Day 4 starts at Aberdour and follows the coastal path via Burntisland to Kirkcaldy.
+**Day 2** parks free at Ferrytoll Park & Ride (1,042 spaces, no maximum stay), takes the 6/6A bus to Charlestown, and walks the Google Maps walking route from The Inn at Charlestown back to Ferrytoll via Rosyth Castle Ruins. Day 3's combined GPX records 10.8 miles walked in 3h 11m, from Ferrytoll Park & Ride to Aberdour. Day 4's recorded GPX covers 6.0 miles from Aberdour to Kinghorn in 1h 57m; Day 5 continues from Kinghorn to Leven.
 
 **Day 13's planned distance exceeds the 10-mile target:** at 13.4 miles it is hard to avoid without an awkward split nearby. Day 1's recorded walk measured 13.6 miles against its 10.0-mile plan. Days 8 and 10 are short — deliberately, because they sit either side of the rough Fife Ness and Boarhills ground.
 
@@ -108,7 +108,7 @@ All of these need checking on the day: charges, height barriers, event closures 
 | Ferrytoll Park & Ride | Free; 1,042 spaces, no maximum stay | Day 2 finish and Day 3 start |
 | Aberdour train station | Station parking | Check restrictions and overnight rules |
 | Burntisland | Beach car park | Free, but fills on sunny weekends; on the Day 4 route |
-| Kirkcaldy | Station or Esplanade | Station car park is charged |
+| Kinghorn | Local parking | Check restrictions and overnight rules |
 | Leven | Leven station car park | 133 spaces, council-run |
 | Elie | Ruby Bay car park | FCCT-managed; marked overnight bays exist |
 | Crail | Nethergate / Roome Bay | Village-centre parking is tight in summer |
