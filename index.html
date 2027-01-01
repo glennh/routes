@@ -137,6 +137,7 @@
   }
   th { background: var(--code-bg); font-weight: 650; white-space: nowrap; }
   tbody tr:nth-child(even) td { background: var(--stripe); }
+  td.completed-cumulative { color: var(--progress-done); font-weight: 600; }
   tr:last-child td { border-bottom: 0; }
   code {
     background: var(--code-bg);
@@ -331,6 +332,31 @@
     }
   }
 
+  function styleCompletedCumulative(completed) {
+    var tables = content.querySelectorAll("table");
+    for (var i = 0; i < tables.length; i++) {
+      var headers = tables[i].querySelectorAll("thead th");
+      var dayColumn = -1;
+      var cumulativeColumn = -1;
+      for (var j = 0; j < headers.length; j++) {
+        var heading = headers[j].textContent.trim().toLowerCase();
+        if (heading === "day") dayColumn = j;
+        if (heading === "cumulative") cumulativeColumn = j;
+      }
+      if (dayColumn < 0 || cumulativeColumn < 0) continue;
+
+      var rows = tables[i].querySelectorAll("tbody tr");
+      for (var k = 0; k < rows.length; k++) {
+        var cells = rows[k].cells;
+        var day = Number(cells[dayColumn] && cells[dayColumn].textContent.trim());
+        if (completed[day] && cells[cumulativeColumn]) {
+          cells[cumulativeColumn].classList.add("completed-cumulative");
+        }
+      }
+      return;
+    }
+  }
+
   function renderProgress(geojson) {
     var mount = document.getElementById("progress");
     if (!mount) return;
@@ -379,6 +405,11 @@
     var completed = features.filter(function (f) {
       return Boolean(f.properties.completed || f.properties.actual);
     });
+    var completedByDay = Object.create(null);
+    for (var i = 0; i < completed.length; i++) {
+      completedByDay[Number(completed[i].properties.day)] = true;
+    }
+    styleCompletedCumulative(completedByDay);
     var remaining = features.filter(function (f) {
       return completed.indexOf(f) === -1;
     });
