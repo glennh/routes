@@ -1011,14 +1011,19 @@ function parseStages(markdown) {
     const idMatch = /^\|\s*(\d+[a-z]?)\s*\|/.exec(line);
     if (!idMatch) continue;
     const cells = line.split("|").map((c) => c.trim());
-    // ["", id, stage, miles, cumulative, est. time, car, morning, map, photos, ""]
+    // ["", id, stage and links, miles, cumulative, est. time, car, morning, ""]
     const id = idMatch[1];
     const day = Number(id.match(/^\d+/)[0]);
     if (!Number.isInteger(day) || day < 1) continue;
     // Other tables in the document also start rows with numbers; only the
     // walking-stage table has an arrow in the Stage column.
-    if (!cells[2] || !cells[2].includes("→")) continue;
-    const [from, to] = cells[2].split("→").map((s) => s.trim());
+    const stageCell = cells[2] ?? "";
+    const stageName = stageCell
+      .replace(/<br\s*\/?>/gi, " ")
+      .replace(/\[(?:Map|Album)\]\([^)]+\)/g, "")
+      .trim();
+    if (!stageName.includes("→")) continue;
+    const [from, to] = stageName.split("→").map((s) => s.trim());
     const mileage = /^(\d+(?:\.\d+)?)(?:\s+\((\d+(?:\.\d+)?) planned\))?$/.exec(
       cells[3],
     );
@@ -1040,7 +1045,7 @@ function parseStages(markdown) {
       car: cells[6],
       morning: cells[7],
       // A stage counts as completed once it has a recorded track or a photo album.
-      album: /\[Album\]\(/.test(cells[9] ?? ""),
+      album: /\[Album\]\(/.test(stageCell),
     });
   }
   if (!stages.length) throw new Error("No stage rows found in itinerary.md");
