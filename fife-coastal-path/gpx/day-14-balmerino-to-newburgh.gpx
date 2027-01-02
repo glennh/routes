@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="glennh/routes" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
   <metadata>
-    <name>Day 13 · Balmerino → Newburgh</name>
-    <desc>Fife Coastal Path, stage 13 of 13: Balmerino to Newburgh, 13.4 planned miles. Route traced from the signed path in OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=13</desc>
+    <name>Day 14 · Balmerino → Newburgh</name>
+    <desc>Fife Coastal Path, stage 14 of 14: Balmerino to Newburgh, 13.4 planned miles. Route traced from the signed path in OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=14</desc>
   </metadata>
   <rte>
-    <name>Day 13 · Balmerino → Newburgh</name>
+    <name>Day 14 · Balmerino → Newburgh</name>
     <type>hiking</type>
     <rtept lat="56.411480" lon="-3.043140" />
     <rtept lat="56.411340" lon="-3.043860" />

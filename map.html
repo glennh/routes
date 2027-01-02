@@ -246,12 +246,14 @@
       <a href="./">Back to itinerary</a>
     </nav>
     <p class="note">
-      The line follows the signed Fife Coastal Path between the two places named
-      for this day. Day 2 uses a Google Maps walking route via Rosyth Castle, and
-      Day 3 starts with a walking link from Ferrytoll Park &amp; Ride under the
-      motorway and along the old road to North Queensferry, then follows the
-      coastal loop back via Hope Street. Planned miles are measured between the
-      two places and exclude short detours to parking, shops and stations.
+      Planned lines follow the signed Fife Coastal Path between the named places.
+      Day 2 uses a Google Maps walking route via Rosyth Castle, and Day 3 starts
+      with a walking link from Ferrytoll Park &amp; Ride under the motorway and
+      along the old road to North Queensferry, then follows the coastal loop
+      back via Hope Street. Day 5 follows the recorded GPS; its long pause gap
+      is bridged along the signed route. The displayed mileage is the reported
+      walking distance. Planned miles exclude short detours to parking, shops
+      and stations.
       <strong>Download GPX</strong> gives a clean route for this day for OS Maps,
       AllTrails or a GPS watch (in OS Maps: Routes → + → Import GPX).
     </p>
@@ -265,7 +267,7 @@
 (function () {
   "use strict";
 
-  var TOTAL_DAYS = 13;
+  var TOTAL_DAYS = 0;
   var params = new URLSearchParams(window.location.search);
   var requested = (params.get("day") || "").trim().toLowerCase();
   var stageId = /^\d+[a-z]?$/.test(requested) ? requested : "1";
@@ -310,8 +312,7 @@
   }
 
   function stageMiles(feature) {
-    var fp = feature.properties;
-    return Number(fp.actual ? fp.geometryMiles : fp.miles);
+    return Number(feature.properties.miles);
   }
 
   function render(feature, features) {
@@ -384,8 +385,8 @@
     }
 
     if (p.gpx) {
-      // v=6: bypass cached copies of earlier GPX versions.
-      gpxEl.href = p.gpx + "?v=6";
+      // v=7: bypass cached GPX files after the stage boundary changes.
+      gpxEl.href = p.gpx + "?v=7";
       gpxEl.setAttribute("download", p.gpx.split("/").pop());
       gpxEl.hidden = false;
     }
@@ -466,6 +467,9 @@
       return res.json();
     })
     .then(function (geojson) {
+      TOTAL_DAYS = (geojson.features || []).filter(function (f) {
+        return !f.properties.alt;
+      }).length;
       var feature =
         geojson.features.filter(function (f) {
           return featureId(f) === stageId;

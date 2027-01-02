@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fife Coastal Path — walking itinerary</title>
-<meta name="description" content="Fife Coastal Path walking itinerary: 13 stages from Kincardine to Newburgh, with transport, parking, tide and hazard notes.">
+<meta name="description" content="Fife Coastal Path walking itinerary: 14 stages from Kincardine to Newburgh, with transport, parking, tide and hazard notes.">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12161a" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="assets/leaflet/leaflet.css">
@@ -369,8 +369,7 @@
     if (!window.L) throw new Error("Leaflet failed to load.");
 
     function milesOf(f) {
-      var p = f.properties;
-      return Number(p.actual ? p.geometryMiles : p.miles) || 0;
+      return Number(f.properties.miles) || 0;
     }
     function daysLabel(days) {
       if (!days.length) return "None";

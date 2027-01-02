@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="glennh/routes" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
   <metadata>
-    <name>Day 6 · Leven → Elie</name>
-    <desc>Fife Coastal Path, stage 6 of 13: Leven to Elie, 9.3 planned miles. Route traced from the signed path in OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=6</desc>
+    <name>Day 7 · Leven → Elie</name>
+    <desc>Fife Coastal Path, stage 7 of 14: Leven to Elie, 9.3 planned miles. Route traced from the signed path in OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=7</desc>
   </metadata>
   <rte>
-    <name>Day 6 · Leven → Elie</name>
+    <name>Day 7 · Leven → Elie</name>
     <type>hiking</type>
     <rtept lat="56.193090" lon="-2.995890" />
     <rtept lat="56.194090" lon="-2.993310" />

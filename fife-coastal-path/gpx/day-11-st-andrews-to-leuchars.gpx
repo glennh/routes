@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="glennh/routes" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
   <metadata>
-    <name>Day 10 · St Andrews → Leuchars</name>
-    <desc>Fife Coastal Path, stage 10 of 13: St Andrews to Leuchars, 5.6 planned miles. Route traced from the signed path in OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=10</desc>
+    <name>Day 11 · St Andrews → Leuchars</name>
+    <desc>Fife Coastal Path, stage 11 of 14: St Andrews to Leuchars, 5.6 planned miles. Route traced from the signed path in OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=11</desc>
   </metadata>
   <rte>
-    <name>Day 10 · St Andrews → Leuchars</name>
+    <name>Day 11 · St Andrews → Leuchars</name>
     <type>hiking</type>
     <rtept lat="56.343590" lon="-2.801940" />
     <rtept lat="56.342840" lon="-2.802180" />

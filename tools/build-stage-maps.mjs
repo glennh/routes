@@ -36,6 +36,7 @@ const WAYPOINTS = {
   Burntisland: [-3.2338, 56.0575],
   Kinghorn: [-3.1798725, 56.0624398],
   Kirkcaldy: [-3.1610, 56.1119],
+  "West Wemyss": [-3.0882802, 56.1395329],
   Leven: [-2.9975, 56.1948],
   Elie: [-2.8266, 56.1902],
   Crail: [-2.6267, 56.2607],
@@ -47,6 +48,17 @@ const WAYPOINTS = {
   Newburgh: [-3.2491, 56.3494],
   "Ferrytoll Park & Ride": [-3.40634, 56.0227],
   "North Queensferry": [-3.40293, 56.01195],
+};
+
+// The Day 5 recording paused across this gap. Bridge it with the signed route
+// geometry, while retaining the original GPS points and reported mileage.
+const ACTUAL_GAP_BRIDGES = {
+  "5": [
+    {
+      before: [-3.1513276, 56.1169336],
+      after: [-3.1217015, 56.1236141],
+    },
+  ],
 };
 
 // Day 2 uses a Google Maps walking route from The Inn at Charlestown to
@@ -989,6 +1001,10 @@ const ROUTE_PREFIXES = {
       [-3.4029281, 56.0119477],
     ],
   },
+  "6": {
+    join: "West Wemyss",
+    points: [[-3.0882802, 56.1395329]],
+  },
 };
 
 const ROUTE_NOTES = {
@@ -1170,6 +1186,42 @@ function nearestIndex(points, target, fromIndex) {
   return best;
 }
 
+function bridgeActualTrackGaps(track, route, stageId) {
+  const bridges = ACTUAL_GAP_BRIDGES[stageId] ?? [];
+  for (const gap of bridges) {
+    const beforeIndex = track.findIndex(
+      (point) => haversineMetres(point, gap.before) < 1,
+    );
+    const afterIndex = track.findIndex(
+      (point) => haversineMetres(point, gap.after) < 1,
+    );
+    if (beforeIndex < 0 || afterIndex !== beforeIndex + 1) {
+      throw new Error(
+        `Day ${stageId}: expected consecutive track points for a configured gap`,
+      );
+    }
+
+    const routeStart = nearestIndex(route, gap.before, 0);
+    const routeEnd = nearestIndex(route, gap.after, routeStart.index + 1);
+    if (
+      routeEnd.index <= routeStart.index ||
+      routeStart.distance > 50 ||
+      routeEnd.distance > 50
+    ) {
+      throw new Error(
+        `Day ${stageId}: paused gap does not join the signed route ` +
+          `(${routeStart.distance.toFixed(0)}/${routeEnd.distance.toFixed(0)} m)`,
+      );
+    }
+    track.splice(
+      afterIndex,
+      0,
+      ...route.slice(routeStart.index, routeEnd.index + 1),
+    );
+  }
+  return bridges.length;
+}
+
 const round5 = (n) => Math.round(n * 1e5) / 1e5;
 
 function slug(value) {
@@ -1195,15 +1247,18 @@ function gpxFilename(feature) {
   return `day-${id}-${slug(p.from)}-to-${slug(p.to)}.gpx`;
 }
 
-function buildGpx(feature) {
+function buildGpx(feature, totalStages) {
   const p = feature.properties;
   const id = p.id ?? p.day;
   const name = `Day ${id} · ${p.from} → ${p.to}`;
-  const stageNote = `stage ${id} of 13`;
+  const stageNote = `stage ${id} of ${totalStages}`;
   const routeNote = ROUTE_NOTES[id];
   const desc = p.actual
     ? `Fife Coastal Path, ${stageNote}: ${p.from} to ${p.to}, ` +
-      `actual walked track (${p.geometryMiles} miles). ` +
+      `actual walked distance (${p.miles} miles). ` +
+      (p.reconstructedGaps
+        ? `${p.reconstructedGaps} pause gap(s) bridged along the signed coastal path. `
+        : "") +
       `Recorded on the walk, so it may include detours from the planned line. ` +
       `Stage map: ${SITE}/map.html?day=${id}`
     : routeNote
@@ -1285,6 +1340,7 @@ async function main() {
     let endOffset = 0;
     let startIndex = null;
     let endIndex = null;
+    let reconstructedGaps = 0;
     const actualFile = actualFiles.get(stage.day);
     const customRoute = CUSTOM_ROUTES[stage.id];
     const prefix = ROUTE_PREFIXES[stage.id];
@@ -1326,7 +1382,7 @@ async function main() {
 
       if (prefix) {
         const link = dedupe(prefix.points);
-        if (link.length < 2) {
+        if (!link.length) {
           throw new Error(`Day ${stage.id}: no points in route prefix`);
         }
         slice = dedupe(link.concat(slice));
@@ -1339,14 +1395,16 @@ async function main() {
 
     // A recorded walk replaces the planned line for that day.
     if (actualFile) {
-      const track = dedupe(parseGpxTrack(await readFile(actualFile, "utf8")));
+      const track = parseGpxTrack(await readFile(actualFile, "utf8"));
       if (track.length < 2) {
         throw new Error(`Day ${stage.id}: no track points in ${actualFile}`);
       }
-      slice = track;
+      reconstructedGaps = bridgeActualTrackGaps(track, all, stage.id);
+      const cleanedTrack = dedupe(track);
+      slice = cleanedTrack;
       lengthKm = 0;
-      for (let i = 1; i < track.length; i++) {
-        lengthKm += haversineMetres(track[i - 1], track[i]) / 1000;
+      for (let i = 1; i < cleanedTrack.length; i++) {
+        lengthKm += haversineMetres(cleanedTrack[i - 1], cleanedTrack[i]) / 1000;
       }
     }
 
@@ -1373,6 +1431,7 @@ async function main() {
         gpx: "fife-coastal-path/gpx/" + gpxFile,
         completed: Boolean(actualFile || stage.album),
         ...(actualFile ? { actual: true } : {}),
+        ...(reconstructedGaps ? { reconstructedGaps } : {}),
       },
       geometry: {
         type: "LineString",
@@ -1384,7 +1443,8 @@ async function main() {
       `Day ${String(stage.id).padEnd(3)} ${stage.from} -> ${stage.to}: ` +
         `${stage.miles} mi` +
         (actualFile
-          ? `, actual track ${(lengthKm * 0.621371).toFixed(1)} mi, ${simplified.length} points`
+          ? `, track geometry ${(lengthKm * 0.621371).toFixed(1)} mi` +
+            `, ${reconstructedGaps} gap(s) bridged, ${simplified.length} points`
           : ` (geometry ${(lengthKm * 0.621371).toFixed(1)} mi), ` +
             `${simplified.length} points, endpoints ` +
             `${startOffset.toFixed(0)}/${endOffset.toFixed(0)} m off`),
@@ -1398,7 +1458,9 @@ async function main() {
     metadata: {
       name: "Fife Coastal Path — daily stage tracks",
       source:
-        "OpenStreetMap contributors, via Waymarked Trails; Day 2 from Google Maps",
+        "OpenStreetMap contributors via Waymarked Trails; Day 2 from Google Maps; " +
+        "Day 3 from OS Maps; Day 5 from recorded GPS with its pause gap bridged " +
+        "along the signed route",
       license: "ODbL 1.0",
       route: "https://hiking.waymarkedtrails.org/#route?id=10841122",
       actualStages: features
@@ -1422,11 +1484,15 @@ async function main() {
   const written = new Set();
   for (const feature of features) {
     const file = gpxFilename(feature);
-    await writeFile(path.join(GPX_DIR, file), buildGpx(feature));
+    await writeFile(path.join(GPX_DIR, file), buildGpx(feature, stages.length));
     written.add(file);
   }
   for (const file of await readdir(GPX_DIR)) {
-    if (file.endsWith(".gpx") && !written.has(file)) {
+    if (
+      file.endsWith(".gpx") &&
+      !written.has(file) &&
+      !/-previous-plan\.gpx$/i.test(file)
+    ) {
       await unlink(path.join(GPX_DIR, file));
     }
   }

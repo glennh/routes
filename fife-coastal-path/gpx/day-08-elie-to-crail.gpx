@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="glennh/routes" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
   <metadata>
-    <name>Day 7 · Elie → Crail</name>
-    <desc>Fife Coastal Path, stage 7 of 13: Elie to Crail, 10.3 planned miles. Route traced from the signed path in OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=7</desc>
+    <name>Day 8 · Elie → Crail</name>
+    <desc>Fife Coastal Path, stage 8 of 14: Elie to Crail, 10.3 planned miles. Route traced from the signed path in OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=8</desc>
   </metadata>
   <rte>
-    <name>Day 7 · Elie → Crail</name>
+    <name>Day 8 · Elie → Crail</name>
     <type>hiking</type>
     <rtept lat="56.190490" lon="-2.826820" />
     <rtept lat="56.190560" lon="-2.823600" />
@@ -100,8 +100,6 @@
     <rtept lat="56.210950" lon="-2.741810" />
     <rtept lat="56.210840" lon="-2.739290" />
     <rtept lat="56.211030" lon="-2.738400" />
-    <rtept lat="56.210920" lon="-2.737300" />
-    <rtept lat="56.210770" lon="-2.736830" />
     <rtept lat="56.210740" lon="-2.736050" />
     <rtept lat="56.211070" lon="-2.735540" />
     <rtept lat="56.211920" lon="-2.735650" />
@@ -207,8 +205,8 @@
     <rtept lat="56.250550" lon="-2.635920" />
     <rtept lat="56.251210" lon="-2.634700" />
     <rtept lat="56.251760" lon="-2.634140" />
-    <rtept lat="56.252070" lon="-2.633470" />
-    <rtept lat="56.252230" lon="-2.632870" />
+    <rtept lat="56.252250" lon="-2.632820" />
+    <rtept lat="56.252580" lon="-2.632470" />
     <rtept lat="56.252660" lon="-2.632780" />
     <rtept lat="56.253480" lon="-2.631790" />
     <rtept lat="56.254260" lon="-2.630200" />

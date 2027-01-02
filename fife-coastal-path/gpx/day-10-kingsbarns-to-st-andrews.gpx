@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="glennh/routes" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
   <metadata>
-    <name>Day 9 · Kingsbarns → St Andrews</name>
-    <desc>Fife Coastal Path, stage 9 of 13: Kingsbarns to St Andrews, 8.1 planned miles. Route traced from the signed path in OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=9</desc>
+    <name>Day 10 · Kingsbarns → St Andrews</name>
+    <desc>Fife Coastal Path, stage 10 of 14: Kingsbarns to St Andrews, 8.1 planned miles. Route traced from the signed path in OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=10</desc>
   </metadata>
   <rte>
-    <name>Day 9 · Kingsbarns → St Andrews</name>
+    <name>Day 10 · Kingsbarns → St Andrews</name>
     <type>hiking</type>
     <rtept lat="56.304030" lon="-2.646370" />
     <rtept lat="56.304440" lon="-2.646890" />
@@ -163,8 +163,7 @@
     <rtept lat="56.339920" lon="-2.784780" />
     <rtept lat="56.340040" lon="-2.786140" />
     <rtept lat="56.340310" lon="-2.786790" />
-    <rtept lat="56.340490" lon="-2.786820" />
-    <rtept lat="56.340620" lon="-2.787030" />
+    <rtept lat="56.340620" lon="-2.787060" />
     <rtept lat="56.341150" lon="-2.788750" />
     <rtept lat="56.341550" lon="-2.789460" />
     <rtept lat="56.341690" lon="-2.790470" />

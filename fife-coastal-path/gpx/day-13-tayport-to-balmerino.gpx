@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="glennh/routes" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
   <metadata>
-    <name>Day 12 · Tayport → Balmerino</name>
-    <desc>Fife Coastal Path, stage 12 of 13: Tayport to Balmerino, 7.1 planned miles. Route traced from the signed path in OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=12</desc>
+    <name>Day 13 · Tayport → Balmerino</name>
+    <desc>Fife Coastal Path, stage 13 of 14: Tayport to Balmerino, 7.1 planned miles. Route traced from the signed path in OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=13</desc>
   </metadata>
   <rte>
-    <name>Day 12 · Tayport → Balmerino</name>
+    <name>Day 13 · Tayport → Balmerino</name>
     <type>hiking</type>
     <rtept lat="56.449850" lon="-2.879170" />
     <rtept lat="56.451310" lon="-2.881100" />
@@ -85,7 +85,7 @@
     <rtept lat="56.418140" lon="-3.011140" />
     <rtept lat="56.417770" lon="-3.011130" />
     <rtept lat="56.417900" lon="-3.011750" />
-    <rtept lat="56.417690" lon="-3.012290" />
+    <rtept lat="56.417700" lon="-3.012240" />
     <rtept lat="56.417780" lon="-3.012610" />
     <rtept lat="56.417220" lon="-3.015430" />
     <rtept lat="56.417060" lon="-3.017420" />

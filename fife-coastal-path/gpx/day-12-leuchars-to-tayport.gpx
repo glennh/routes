@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="glennh/routes" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
   <metadata>
-    <name>Day 11 · Leuchars → Tayport</name>
-    <desc>Fife Coastal Path, stage 11 of 13: Leuchars to Tayport, 9.9 planned miles. Route traced from the signed path in OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=11</desc>
+    <name>Day 12 · Leuchars → Tayport</name>
+    <desc>Fife Coastal Path, stage 12 of 14: Leuchars to Tayport, 9.9 planned miles. Route traced from the signed path in OpenStreetMap (ODbL); the walked line may differ slightly from the planned mileage. Stage map: https://glennh.github.io/routes/map.html?day=12</desc>
   </metadata>
   <rte>
-    <name>Day 11 · Leuchars → Tayport</name>
+    <name>Day 12 · Leuchars → Tayport</name>
     <type>hiking</type>
     <rtept lat="56.375170" lon="-2.886640" />
     <rtept lat="56.375430" lon="-2.886550" />
